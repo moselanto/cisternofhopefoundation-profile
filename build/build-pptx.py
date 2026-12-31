@@ -1,0 +1,231 @@
+#!/usr/bin/env python3
+"""Build dist/Cistern-of-Hope-Foundation-Profile.pptx (16:9, editable) from build/content.py.
+Brand: Logo Kit v1.0. Office fonts per the kit's rule for documents: Georgia (headings) + Arial (body),
+so the deck looks identical on any computer. Needs: pip install python-pptx pillow
+"""
+import os, sys
+from pptx import Presentation
+from pptx.util import Inches, Pt
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import PP_ALIGN, MSO_ANCHOR
+from PIL import Image
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import content as C
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, "dist", "Cistern-of-Hope-Foundation-Profile.pptx")
+H = RGBColor.from_string
+GREEN, RED, ORANGE, YEL, BLUE = H("129E58"), H("DC272E"), H("DE8420"), H("E3AE10"), H("127FC0")
+STRIPE = [H("DC272E"), H("E6912B"), H("ECBC1D"), H("129E58"), H("127FC0")]
+CYC = [GREEN, RED, ORANGE, BLUE, YEL]
+BLACK, PANEL, INK, MUT, LINE, SOFT, WHITE, LIGHT, DIM = H("0B0B0B"), H("161917"), H("1B1F1D"), H("5E6762"), H("E3E6E2"), H("F6F7F4"), H("FFFFFF"), H("C9CFCB"), H("8D948F")
+HF, BF = "Georgia", "Arial"
+prs = Presentation(); prs.slide_width, prs.slide_height = Inches(13.333), Inches(7.5); BL = prs.slide_layouts[6]
+def cy(i): return CYC[i % 5]
+def P(*a): return os.path.join(ROOT, "assets", "img", *a)
+def rect(s, x, y, w, h, col, shape=MSO_SHAPE.RECTANGLE, line=None, adj=0.05):
+    r = s.shapes.add_shape(shape, Inches(x), Inches(y), Inches(w), Inches(h)); r.fill.solid(); r.fill.fore_color.rgb = col
+    if line is not None: r.line.color.rgb = line; r.line.width = Pt(0.75)
+    else: r.line.fill.background()
+    if shape == MSO_SHAPE.ROUNDED_RECTANGLE: r.adjustments[0] = adj
+    r.shadow.inherit = False; return r
+def text(s, x, y, w, h, paras, anchor=MSO_ANCHOR.TOP, align=PP_ALIGN.LEFT):
+    tb = s.shapes.add_textbox(Inches(x), Inches(y), Inches(w), Inches(h)); tf = tb.text_frame; tf.word_wrap = True
+    tf.margin_left = tf.margin_right = tf.margin_top = tf.margin_bottom = 0; tf.vertical_anchor = anchor
+    for i, p in enumerate(paras):
+        t, size, col = p[0], p[1], p[2]; font = p[3] if len(p) > 3 else BF; bold = p[4] if len(p) > 4 else False
+        ital = p[5] if len(p) > 5 else False; after = p[6] if len(p) > 6 else 4
+        para = tf.paragraphs[0] if i == 0 else tf.add_paragraph(); para.alignment = align; para.space_after = Pt(after)
+        r = para.add_run(); r.text = t; f = r.font; f.size = Pt(size); f.color.rgb = col; f.name = font; f.bold = bold; f.italic = ital
+    return tb
+def photo(s, name, x, y, w, h, folder="photos", pos=(0.5, 0.5)):
+    p = P(folder, name + ".jpg"); iw, ih = Image.open(p).size; box = w / h; ratio = iw / ih
+    pic = s.shapes.add_picture(p, Inches(x), Inches(y), Inches(w), Inches(h))
+    if ratio > box: cut = 1 - box / ratio; pic.crop_left = cut * pos[0]; pic.crop_right = cut * (1 - pos[0])
+    else: cut = 1 - ratio / box; pic.crop_top = cut * pos[1]; pic.crop_bottom = cut * (1 - pos[1])
+    return pic
+def logo(s, name, x, y, w=None, h=None):
+    kw = {}
+    if w: kw["width"] = Inches(w)
+    if h: kw["height"] = Inches(h)
+    return s.shapes.add_picture(P("brand", name + ".png"), Inches(x), Inches(y), **kw)
+def stripe(s, y=0, h=0.07):
+    w = 13.333 / 5
+    for i, col in enumerate(STRIPE): rect(s, i * w, y, w + 0.01, h, col)
+def kicker(s, x, y, t, dark=False):
+    for i, col in enumerate(STRIPE): rect(s, x + i * 0.07, y + 0.08, 0.07, 0.035, col)
+    text(s, x + 0.45, y, 9, 0.3, [(t.upper(), 9.5, YEL if dark else GREEN, BF, True)])
+def title(s, x, y, w, t, accent=None, dark=False, size=28):
+    tb = text(s, x, y, w, 1.5, [(t, size, WHITE if dark else INK, HF, True, False, 0)])
+    if accent:
+        r = tb.text_frame.paragraphs[0].add_run(); r.text = " " + accent; f = r.font; f.size = Pt(size); f.name = HF; f.bold = True; f.color.rgb = YEL if dark else GREEN
+    return tb
+n = 0
+def new(dark=False, soft=False):
+    global n; n += 1; s = prs.slides.add_slide(BL); f = s.background.fill; f.solid(); f.fore_color.rgb = BLACK if dark else (SOFT if soft else WHITE); stripe(s); return s
+def footer(s, label, dark=False):
+    rect(s, 0.6, 6.95, 12.13, 0.01, H("2A2D2B") if dark else LINE)
+    logo(s, "logo-compact-white" if dark else "logo-compact", 0.6, 7.05, h=0.24)
+    text(s, 7.2, 7.07, 5.53, 0.3, [(f"Organisational Profile {C.EDITION}  |  {label}   {n:02d}", 9, DIM if dark else MUT)], align=PP_ALIGN.RIGHT)
+def card(s, x, y, w, h, head, body, accent=GREEN, dark=False, hs=13, bs=10, side=False):
+    rect(s, x, y, w, h, PANEL if dark else WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, H("2A2D2B") if dark else LINE)
+    if side: rect(s, x, y + 0.08, 0.07, h - 0.16, accent)
+    else: rect(s, x + 0.08, y, w - 0.16, 0.06, accent)
+    text(s, x + 0.22, y + 0.18, w - 0.42, h - 0.3, [(head, hs, WHITE if dark else INK, HF, True, False, 3), (body, bs, LIGHT if dark else MUT)])
+def notes(s, t): s.notes_slide.notes_text_frame.text = t
+O, F, CF, CH = C.ORG, C.FOUNDER, C.COFOUNDER, C.CHAIR
+# 1 cover
+s = new(True); photo(s, "hero-home", 5.9, 0.07, 7.433, 7.43)
+g = rect(s, 5.9, 0.07, 2.2, 7.43, BLACK); g.fill.gradient(); g.fill.gradient_angle = 0
+try:
+    from lxml import etree
+    A = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
+    gss = g.fill._xPr.findall(f'.//{A}gs')
+    for gs, al in zip(gss, ('100000', '0')):
+        clr = gs[0]
+        for ch in list(clr): clr.remove(ch)
+        clr.set('val', '0B0B0B'); a = etree.SubElement(clr, f'{A}alpha'); a.set('val', al)
+except Exception as ex: print('gradient', ex)
+logo(s, "logo-stacked", 0.65, 0.55, w=2.3)
+text(s, 0.65, 2.95, 5.4, 0.35, [(f"ORGANISATIONAL PROFILE  \u00b7  {C.EDITION.upper()}", 11, YEL, BF, True)])
+tb = text(s, 0.65, 3.4, 5.6, 2.0, [("Restoring hope.", 32, WHITE, HF, True, False, 0), ("Promoting dignity.", 32, WHITE, HF, True, False, 0), ("Building self-reliance.", 32, GREEN, HF, True, False, 0)])
+text(s, 0.65, 5.55, 4.9, 0.8, [(O["descriptor"], 13, LIGHT)])
+text(s, 0.65, 6.75, 5.2, 0.3, [(f"NAIROBI, KENYA  \u00b7  FOUNDED 2021  \u00b7  REGISTERED 2025  \u00b7  {O['web'].upper()}", 8.5, WHITE, BF, True)])
+notes(s, "Cistern of Hope Foundation is a community-led organisation in Nairobi, Kenya, working to eradicate poverty through dignity, empowerment and self-reliance.")
+# 2 who we are
+s = new(soft=True); kicker(s, 0.6, 0.55, "Who we are"); title(s, 0.6, 0.9, 6.3, "Poverty should not define a person\u2019s", "future.")
+text(s, 0.6, 2.35, 6.2, 1.3, [(O["why"], 13.5, INK)])
+for i, (h, b) in enumerate([("VISION", O["vision"]), ("MISSION", O["mission"]), ("MOTTO", O["motto"])]):
+    y = 3.75 + i * 1.03; rect(s, 0.6, y, 6.2, 0.92, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, LINE); rect(s, 0.6, y + 0.06, 0.07, 0.8, cy(i))
+    text(s, 0.85, y + 0.12, 5.8, 0.8, [(h, 9, cy(i), BF, True, False, 1), (b, 12, INK, HF)])
+photo(s, "hero-about", 7.2, 0.55, 5.53, 6.2); footer(s, "Who we are")
+# 3 journey
+s = new(); kicker(s, 0.6, 0.55, "Our journey"); title(s, 0.6, 0.9, 7.2, "From a local response to a growing", "movement of hope.")
+text(s, 0.6, 2.4, 7.0, 1.2, [(O["origin"], 12.5, INK)]); photo(s, "story-01-women-seminar", 8.2, 0.55, 4.53, 2.95)
+seg = 12.13 / 5
+for i in range(5): rect(s, 0.6 + i * seg, 4.1, seg, 0.05, STRIPE[i])
+for i, (y, t, d) in enumerate(C.JOURNEY):
+    x = 0.6 + i * 2.45; o = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x), Inches(3.98), Inches(0.29), Inches(0.29)); o.fill.solid(); o.fill.fore_color.rgb = WHITE; o.line.color.rgb = cy(i); o.line.width = Pt(4)
+    text(s, x, 4.45, 2.3, 2.4, [(y, 19, INK, HF, True, False, 2), (t, 11, cy(i), BF, True, False, 3), (d, 9.8, MUT)])
+footer(s, "Our journey")
+# 4 founder
+s = new(soft=True); kicker(s, 0.6, 0.55, "Founder & leadership"); title(s, 0.6, 0.9, 11, "Led with vision, governed with", "accountability.")
+rect(s, 0.6, 1.95, 7.0, 4.8, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, LINE); rect(s, 0.68, 1.95, 6.84, 0.06, GREEN)
+photo(s, F["photo"], 0.85, 2.25, 2.6, 3.3, "leaders", (0.5, 0.2))
+text(s, 3.7, 2.3, 3.7, 4.3, [(F["role"].upper(), 9, RED, BF, True, False, 2), (F["name"], 23, INK, HF, True, False, 8), (F["bio"], 12, INK)])
+for i, (P_, col) in enumerate([(CF, RED), (CH, BLUE)]):
+    y = 1.95 + i * 2.45; rect(s, 7.9, y, 4.83, 2.3, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, LINE); rect(s, 7.98, y, 4.67, 0.06, col)
+    photo(s, P_["photo"], 8.1, y + 0.22, 1.5, 1.88, "leaders", (0.5, 0.2))
+    text(s, 9.8, y + 0.22, 2.8, 2.0, [(P_["role"].upper(), 8, RED, BF, True, False, 1), (P_["name"], 15, INK, HF, True, False, 3), (P_.get("bio", "Co-founder of the Foundation and part of its executive leadership."), 9, MUT)])
+footer(s, "Founder & leadership")
+# 5 governance & team
+s = new(); kicker(s, 0.6, 0.55, "Governance"); title(s, 0.6, 0.9, 4.8, "How the Foundation is", "governed.")
+text(s, 0.6, 2.0, 4.6, 0.9, [("Our Constitution, adopted on 21 June 2024, provides for annual general meetings, quarterly Board meetings and monthly staff meetings.", 11, MUT)])
+tiers = [("Members", "Annual general meeting", BLUE, False), ("Board of Directors", f"Chairperson: {CH['name']} \u00b7 meets quarterly", RED, False), ("Executive Director", f"{F['name']}, Founder", GREEN, True), ("Management & Operations", "Meets monthly to review progress", ORANGE, False)]
+for i, (h, b, col, lead) in enumerate(tiers):
+    y = 3.1 + i * 0.95; rect(s, 0.6, y, 4.4, 0.72, GREEN if lead else WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, None if lead else LINE)
+    if not lead: rect(s, 0.6, y + 0.06, 0.07, 0.6, col)
+    text(s, 0.6, y + 0.1, 4.4, 0.6, [(h, 12.5, WHITE if lead else INK, HF, True, False, 0), (b, 9, WHITE if lead else MUT)], align=PP_ALIGN.CENTER)
+    if i < 3: rect(s, 2.78, y + 0.72, 0.04, 0.23, H("C9CEC9"))
+kicker(s, 5.6, 0.55, "Management team")
+for i, m in enumerate(C.MANAGEMENT):
+    x = 5.6 + i * 1.8; photo(s, m["photo"], x, 0.95, 1.65, 2.05, "leaders", (0.5, 0.22)); rect(s, x, 3.0, 1.65, 0.05, cy(i))
+    text(s, x, 3.12, 1.65, 1.0, [(m["name"], 11.5, INK, HF, True, False, 1), (m["role"], 8.5, MUT)], align=PP_ALIGN.CENTER)
+for i, (h, b) in enumerate(C.GOVERNANCE):
+    card(s, 5.6 + (i % 2) * 3.6, 4.4 + (i // 2) * 1.22, 3.45, 1.08, h, b, cy(i + 3), hs=11.5, bs=9.3)
+footer(s, "Governance & team")
+# 6 values & approach
+s = new(soft=True); kicker(s, 0.6, 0.55, "Values & approach"); title(s, 0.6, 0.9, 10, "How we want to", "work.")
+for i, (h, b) in enumerate(C.VALUES):
+    card(s, 0.6 + (i % 3) * 4.08, 1.75 + (i // 3) * 1.32, 3.9, 1.17, h, b, cy(i), hs=13.5, bs=10)
+kicker(s, 0.6, 4.55, "From support to self-reliance")
+for i, (h, b) in enumerate(C.APPROACH):
+    x = 0.6 + i * 1.745; rect(s, x, 4.9, 1.62, 1.92, BLACK, MSO_SHAPE.ROUNDED_RECTANGLE); rect(s, x + 0.06, 4.9, 1.5, 0.06, cy(i))
+    text(s, x + 0.13, 5.03, 1.38, 1.75, [(f"{i+1:02d}", 15, cy(i), HF, True, False, 2), (h, 10.5, WHITE, BF, True, False, 2), (b, 8.3, LIGHT)])
+footer(s, "Values & approach")
+# 7-8 programmes
+def ptile(s, i, x, y, w, h):
+    t, d = C.PROGRAMMES[i]; rect(s, x, y, w, h, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, LINE, 0.03)
+    photo(s, f"programme-{i+1:02d}", x, y, w, 1.25); rect(s, x, y + 1.25, w, 0.05, cy(i))
+    text(s, x + 0.15, y + 1.4, w - 0.3, h - 1.5, [(f"{i+1:02d}", 12, cy(i), HF, True, False, 0), (t, 10, INK, BF, True, False, 2), (d, 8.2, MUT)])
+W4, TH = 2.92, 2.95
+s = new(); rect(s, 0.6, 0.45, W4, TH, BLACK, MSO_SHAPE.ROUNDED_RECTANGLE, None, 0.03)
+kicker(s, 0.78, 0.7, "Programmes", True)
+text(s, 0.78, 1.15, 2.6, 2.1, [("Thirteen connected programme areas, one poverty-eradication mission.", 15, WHITE, HF, True, False, 6), ("Guided by our Strategic Framework 2026-2030.", 9.5, LIGHT)])
+cells = [(0, 1), (0, 2), (0, 3), (1, 0), (1, 1), (1, 2), (1, 3)]
+for i, (r, c_) in enumerate(cells): ptile(s, i, 0.6 + c_ * (W4 + 0.15), 0.45 + r * (TH + 0.15), W4, TH)
+footer(s, "Programme portfolio")
+s = new()
+cells = [(0, 0), (0, 1), (0, 2), (0, 3), (1, 0), (1, 1)]
+for k, (r, c_) in enumerate(cells): ptile(s, 7 + k, 0.6 + c_ * (W4 + 0.15), 0.45 + r * (TH + 0.15), W4, TH)
+x = 0.6 + 2 * (W4 + 0.15); photo(s, "gallery-shared-meal", x, 0.45 + TH + 0.15, 2 * W4 + 0.15, TH)
+ov = rect(s, x, 0.45 + TH + 0.15 + TH - 0.95, 2 * W4 + 0.15, 0.95, BLACK); ov.fill.transparency = 0.25
+try:
+    from lxml import etree
+    sf = ov.fill._xPr.find('.//{http://schemas.openxmlformats.org/drawingml/2006/main}srgbClr'); a = etree.SubElement(sf, '{http://schemas.openxmlformats.org/drawingml/2006/main}alpha'); a.set('val', '75000')
+except Exception: pass
+text(s, x + 0.25, 0.45 + 2 * TH + 0.15 - 0.8, 5.6, 0.7, [("Reach people. Restore hope. Create opportunity. Build resilience. Sustain change.", 13, WHITE, HF, True, True)], anchor=MSO_ANCHOR.MIDDLE)
+footer(s, "Programme portfolio")
+# 9 impact
+s = new(True); kicker(s, 0.6, 0.55, "Our impact", True); title(s, 0.6, 0.9, 8, "Turning hope into", "meaningful change.", True)
+text(s, 0.6, 1.95, 7.8, 0.7, [("Impact is measured by the difference our work makes in people\u2019s lives. These are the figures recorded in our own programme records.", 11.5, LIGHT)])
+for i, (v, l) in enumerate(C.IMPACT):
+    x = 0.6 + (i % 4) * 2.02; y = 2.95 + (i // 4) * 1.85; rect(s, x, y, 1.85, 0.05, STRIPE[[3, 0, 1, 4, 2][i % 5]])
+    text(s, x, y + 0.15, 1.88, 1.65, [(v, 30 if len(v) < 6 else 21, WHITE, HF, True, False, 3), (l, 9.5, LIGHT)])
+text(s, 0.6, 6.55, 7.9, 0.3, [(C.IMPACT_NOTE, 8.5, DIM)])
+photo(s, "gallery-school-pads-celebration", 8.95, 0.55, 3.78, 6.2, pos=(0.4, 0.5)); footer(s, "Impact in numbers", True)
+# 10 education
+s = new(); photo(s, "story-04-before", 0.6, 0.45, 2.95, 6.3); photo(s, "story-04-after", 3.75, 0.45, 2.95, 6.3)
+for x, lab, fill, tc in ((0.75, "BEFORE", WHITE, RED), (3.9, "AFTER", GREEN, WHITE)):
+    rect(s, x, 0.62, 1.0, 0.32, fill, MSO_SHAPE.ROUNDED_RECTANGLE, None, 0.5); text(s, x, 0.67, 1.0, 0.25, [(lab, 9, tc, BF, True)], align=PP_ALIGN.CENTER)
+E = C.STORIES_EDU; kicker(s, 7.05, 1.2, "Impact story \u00b7 Education")
+text(s, 7.05, 1.6, 5.7, 5, [(E["title"], 26, INK, HF, True, False, 8), (E["date"].upper(), 10, GREEN, BF, True, False, 8)] + [(t, 12.5, INK, BF, False, False, 8) for t in E["text"]] + [("Every child deserves the chance to learn, grow and pursue a better future.", 13.5, GREEN, HF, False, True)])
+footer(s, "Education")
+def stories(sl, items, top, h_img, cols, start=0):
+    w = (12.13 - (cols - 1) * 0.25) / cols
+    for i, (nm, img, t) in enumerate(items):
+        x = 0.6 + i * (w + 0.25); rect(sl, x, top, w, 6.75 - top, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, LINE, 0.03)
+        photo(sl, img, x, top, w, h_img); rect(sl, x, top + h_img, w, 0.05, cy(i + start))
+        text(sl, x + 0.18, top + h_img + 0.18, w - 0.36, 6.55 - top - h_img, [(nm, 13.5, INK, HF, True, False, 3), (t, 9.8, MUT)])
+# 11 enterprise
+s = new(soft=True); kicker(s, 0.6, 0.55, "Impact stories \u00b7 Enterprise & livelihoods"); title(s, 0.6, 0.9, 11, "Enterprise that", "outlasts the funding.")
+text(s, 0.6, 1.62, 11.5, 0.6, [("We measure progress not simply by the number of people trained, but by the extent to which those we support sustain and grow viable economic activities.", 11.5, MUT)])
+stories(s, C.STORIES_ENT, 2.35, 2.45, 4); footer(s, "Enterprise & livelihoods")
+# 12 dignity
+s = new(); kicker(s, 0.6, 0.55, "Impact stories \u00b7 Dignity"); title(s, 0.6, 0.9, 12, "So that a period never keeps a girl", "from learning.")
+text(s, 0.6, 1.62, 11.6, 0.6, [("Every month we provide sanitary pads to around 200 girls, reducing absenteeism, discomfort and stigma, and supporting continued participation in school and community life.", 11.5, MUT)])
+stories(s, C.STORIES_DIGNITY, 2.35, 2.8, 3, 1); footer(s, "Dignity for girls")
+# 13 december
+s = new(soft=True); kicker(s, 0.6, 0.55, "December 2026 outreach"); title(s, 0.6, 0.9, 12, "Standing with widows and children", "who need it most.")
+stories(s, C.DECEMBER, 1.7, 2.7, 3, 2); footer(s, "December 2026 outreach")
+# 14 accountability
+s = new(); kicker(s, 0.6, 0.55, "Accountability & safeguarding"); title(s, 0.6, 0.9, 5.0, "Trust is one of our most", "important assets.")
+text(s, 0.6, 2.4, 4.9, 1.2, [("We accept responsibility for the resources entrusted to us, the people we serve, and the way we document, communicate and learn from our work.", 11.5, MUT)])
+kicker(s, 0.6, 3.65, "What we measure"); text(s, 0.6, 3.98, 4.9, 0.6, [("  \u00b7  ".join(C.MEL), 10.5, INK, BF, True)])
+kicker(s, 0.6, 4.6, "Institutional policies"); text(s, 0.6, 4.93, 4.9, 1.9, [(", ".join(C.POLICIES) + ".", 10, INK)])
+for i, (h, b) in enumerate(C.ACCOUNTABILITY):
+    card(s, 5.9 + (i % 2) * 3.46, 0.55 + (i // 2) * 1.75, 3.33, 1.6, h, b, cy(i), hs=12.5, bs=9.3)
+photo(s, "hero-accountability", 5.9, 4.15, 6.83, 2.6); footer(s, "Accountability & safeguarding")
+# 15 partners
+s = new(soft=True); kicker(s, 0.6, 0.55, "Our partners"); title(s, 0.6, 0.9, 6, "Walking", "alongside us.")
+text(s, 0.6, 1.65, 5.8, 1.0, [("Every meaningful journey begins with someone who believes. We are grateful to the churches, communities and individuals who have stood with us.", 11.5, MUT)])
+photo(s, "partner-deliverance-church-feeding", 6.8, 0.5, 2.88, 2.1); photo(s, "partner-warriornotes-shoes", 9.85, 0.5, 2.88, 2.1)
+for i, (nm, lg, t) in enumerate(C.PARTNERS):
+    x = 0.6 + i * 2.47; rect(s, x, 2.95, 2.3, 3.8, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, LINE, 0.04); rect(s, x + 0.08, 2.95, 2.14, 0.06, cy(i))
+    if lg: photo(s, lg, x + 0.2, 3.2, 1.0, 1.0, "partners")
+    else:
+        o = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x + 0.2), Inches(3.2), Inches(1.0), Inches(1.0)); o.fill.solid(); o.fill.fore_color.rgb = cy(i); o.line.fill.background()
+        tf = o.text_frame; tf.word_wrap = False; tf.text = "NSK"; r = tf.paragraphs[0].runs[0]; r.font.size = Pt(14); r.font.bold = True; r.font.color.rgb = WHITE; r.font.name = HF
+    text(s, x + 0.2, 4.38, 1.95, 2.35, [(nm, 12, INK, HF, True, False, 3), (t, 9.3, MUT)])
+footer(s, "Our partners")
+# 16 partner with us + contact
+s = new(True); kicker(s, 0.6, 0.55, "Partner with us", True); title(s, 0.6, 0.9, 7, "Help us close the gap between need and", "capacity.", True, 26)
+text(s, 0.6, 2.35, 7, 0.9, [("The demand for support is greater than the resources currently available to us. Responsible partnerships allow us to reach more children, young people, women and widows.", 11.5, LIGHT)])
+for i, (h, b) in enumerate(C.PATHWAYS):
+    card(s, 0.6 + (i % 2) * 3.55, 3.3 + (i // 2) * 1.17, 3.4, 1.05, h, b, cy(i), True, 11.5, 8.8, side=True)
+logo(s, "logo-horizontal", 8.3, 0.6, w=4.0)
+rows = [("CALL / WHATSAPP", O["phone"]), ("EMAIL", O["email"]), ("WEBSITE", O["web"]), ("OFFICE", O["office"]), ("POSTAL", O["postal"]), ("FACEBOOK", "Cistern of Hope Foundation")]
+for i, (k, v) in enumerate(rows):
+    y = 2.0 + i * 0.6; text(s, 8.3, y, 1.6, 0.4, [(k, 8.5, YEL, BF, True)]); text(s, 9.95, y - 0.03, 3.0, 0.5, [(v, 11.5, WHITE)]); rect(s, 8.3, y + 0.45, 4.43, 0.01, H("2A2D2B"))
+text(s, 8.3, 5.85, 4.4, 0.5, [(O["motto"], 17, H("E6912B"), BF, True)]); footer(s, "Partner with us", True)
+os.makedirs(os.path.dirname(OUT), exist_ok=True); prs.save(OUT); print("Wrote", OUT, n, "slides", os.path.getsize(OUT) // 1024, "KB")
