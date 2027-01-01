@@ -145,6 +145,8 @@ p{margin-bottom:2.4mm}
 
 .msg p{font-size:10.4pt;line-height:1.62;margin:0 0 3.2mm;color:var(--ink)}.msg p:first-child{font-family:'Noto Serif',Georgia,serif;font-size:12.6pt;line-height:1.5;color:var(--green)}.msg p:last-child{font-weight:700}
 .sig{margin-top:4.5mm;padding-top:3.5mm;border-top:1px solid #dfe3df;display:flex;flex-direction:column;gap:.8mm}.sig b{font-family:'Noto Serif',Georgia,serif;font-size:12.5pt;font-style:italic}.sig span{font-size:8.8pt;color:var(--mut)}.sig i{font-size:9pt;color:var(--orange);font-weight:700;font-style:normal}
+.cover .web{display:inline-block;margin-top:5mm;padding:2.2mm 4.5mm;border:.35mm solid var(--yel);border-radius:10mm;color:#fff;font-size:11pt;font-weight:700;letter-spacing:.04em;text-decoration:none}
+.cover .in{padding:16mm 18mm 13mm}
 @media screen and (max-width:1160px){.pg{zoom:.75}}
 @media screen and (max-width:900px){
  html{background:#fff}

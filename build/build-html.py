@@ -19,8 +19,8 @@ F, CF, CH, O = C.FOUNDER, C.COFOUNDER, C.CHAIR, C.ORG
 # 1 cover
 P.append(f"""<section class="pg cover" id="cover"><div class="bg">{ph('cover-school-uniforms','The Executive Director with three boys in their new school uniforms at school',cls='')}</div><div class="shade"></div>
 <div class="in"><img class="logo" src="assets/img/brand/logo-stacked.png" alt="{e(O['name'])}: Together for a lasting change">
-<div><div class="ed">Organisational Profile &middot; {e(C.EDITION)}</div><h1>Restoring hope.<br>Promoting dignity.<br><span>Building self-reliance.</span></h1><p class="sub">{e(O['descriptor'])}</p></div>
-<div class="meta">Nairobi, Kenya <i>&bull;</i> Founded 2021 <i>&bull;</i> Reg. No. {e(C.REG_NO)} <i>&bull;</i> {e(O['web'])}</div></div></section>""")
+<div><div class="ed">Organisational Profile &middot; {e(C.EDITION)}</div><h1>Restoring hope.<br>Promoting dignity.<br><span>Building self-reliance.</span></h1><p class="sub">{e(O['descriptor'])}</p><a class="web" href="https://{e(O['web'])}">www.{e(O['web'])}</a></div>
+<div class="meta">Nairobi, Kenya <i>&bull;</i> Founded 2021 <i>&bull;</i> Reg. No. {e(C.REG_NO)}</div></div></section>""")
 # 2 contents
 toc = [("Message from the Founder",3),("Who we are",4),("Our journey",5),("Founder & leadership",6),("Governance & team",7),("Values & approach",8),("Programme portfolio",9),("Impact in numbers",11),("Education: back to school",12),("Enterprise & livelihoods",13),("Dignity for girls",14),("December 2026 outreach",15),("Accountability & safeguarding",16),("Partner with us & contact",17)]
 P.append(f"""<section class="pg" id="contents"><div class="grid two split" style="grid-template-columns:1fr 1fr;gap:12mm">

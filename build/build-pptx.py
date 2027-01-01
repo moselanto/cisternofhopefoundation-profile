@@ -89,8 +89,10 @@ except Exception as ex: print('gradient', ex)
 logo(s, "logo-stacked", 0.65, 0.55, w=2.3)
 text(s, 0.65, 2.95, 5.4, 0.35, [(f"ORGANISATIONAL PROFILE  \u00b7  {C.EDITION.upper()}", 11, YEL, BF, True)])
 tb = text(s, 0.65, 3.4, 5.6, 2.0, [("Restoring hope.", 32, WHITE, HF, True, False, 0), ("Promoting dignity.", 32, WHITE, HF, True, False, 0), ("Building self-reliance.", 32, GREEN, HF, True, False, 0)])
-text(s, 0.65, 5.55, 4.9, 0.8, [(O["descriptor"], 13, LIGHT)])
-text(s, 0.65, 6.75, 5.2, 0.3, [(f"NAIROBI, KENYA  \u00b7  FOUNDED 2021  \u00b7  REG. NO. {C.REG_NO}  \u00b7  {O['web'].upper()}", 8.5, WHITE, BF, True)])
+text(s, 0.65, 5.4, 4.9, 0.8, [(O["descriptor"], 13, LIGHT)])
+wb = rect(s, 0.65, 6.2, 3.55, 0.42, BLACK, MSO_SHAPE.ROUNDED_RECTANGLE); wb.line.color.rgb = YEL; wb.line.width = Pt(1.25); wb.adjustments[0] = 0.5
+text(s, 0.65, 6.24, 3.55, 0.34, [(f"www.{O['web']}", 12.5, WHITE, BF, True)], align=PP_ALIGN.CENTER)
+text(s, 0.65, 6.85, 5.2, 0.3, [(f"NAIROBI, KENYA  \u00b7  FOUNDED 2021  \u00b7  REG. NO. {C.REG_NO}", 8.5, WHITE, BF, True)])
 notes(s, "Cistern of Hope Foundation is a community-led organisation in Nairobi, Kenya, working to eradicate poverty through dignity, empowerment and self-reliance.")
 # 2 message from the founder
 s = new(); photo(s, F["photo"], 0.6, 0.6, 3.5, 4.4, "leaders", (0.5, 0.15)); rect(s, 0.6, 5.0, 3.5, 0.06, GREEN)
