@@ -129,8 +129,8 @@ for i, (h, b, col, lead) in enumerate(tiers):
     if i < 3: rect(s, 2.78, y + 0.72, 0.04, 0.23, H("C9CEC9"))
 kicker(s, 5.6, 0.55, "Management team")
 for i, m in enumerate(C.MANAGEMENT):
-    x = 5.6 + i * 1.8; photo(s, m["photo"], x, 0.95, 1.65, 2.05, "leaders", (0.5, 0.22)); rect(s, x, 3.0, 1.65, 0.05, cy(i))
-    text(s, x, 3.12, 1.65, 1.0, [(m["name"], 11.5, INK, HF, True, False, 1), (m["role"], 8.5, MUT)], align=PP_ALIGN.CENTER)
+    x = 5.6 + i * 1.445; photo(s, m["photo"], x, 0.95, 1.33, 1.66, "leaders", (0.5, 0.22)); rect(s, x, 2.61, 1.33, 0.05, cy(i))
+    text(s, x - 0.04, 2.72, 1.41, 1.6, [(m["name"], 10, INK, HF, True, False, 1), (m["role"], 7.8, MUT)], align=PP_ALIGN.CENTER)
 for i, (h, b) in enumerate(C.GOVERNANCE):
     card(s, 5.6 + (i % 2) * 3.6, 4.4 + (i // 2) * 1.22, 3.45, 1.08, h, b, cy(i + 3), hs=11.5, bs=9.3)
 footer(s, "Governance & team")

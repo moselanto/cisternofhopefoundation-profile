@@ -159,3 +159,5 @@ p{margin-bottom:2.4mm}
 }
 @page{size:297mm 210mm;margin:0}
 @media print{html,body{background:none}.toolbar{display:none}.pg{margin:0;box-shadow:none;break-after:page;zoom:1}.pg:last-child{break-after:auto}}
+
+.mgmt .mini img{height:34mm}.mgmt .mini b{font-size:8.6pt;line-height:1.2}.mgmt .mini span{font-size:7.2pt;line-height:1.3}

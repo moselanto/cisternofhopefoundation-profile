@@ -58,7 +58,8 @@ CHAIR = {
 MANAGEMENT = [
     {"name": "Victor Luhambo", "role": "Operations Manager", "photo": "victor-luhambo"},
     {"name": "Daria Lumati", "role": "Finance & Administration Manager", "photo": "daria-lumati"},
-    {"name": "Kevin Bosire", "role": "Communications, Media & Digital Engagement Manager", "photo": "kevin-bosire"},
+    {"name": "Kevin Oendo Bosire", "role": "Communications, Media & Field Documentation Officer", "photo": "kevin-bosire"},
+    {"name": "Moses Munyi Njeru", "role": "Digital Communications & Website Manager", "photo": "moses-njeru"},
     {"name": "Christabel Sagali", "role": "Community Engagement & Partnerships Manager", "photo": "christabel-sagali"},
 ]
 GOVERNANCE = [
