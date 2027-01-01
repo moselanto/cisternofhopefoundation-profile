@@ -7,7 +7,7 @@ docs/WORK-LOG.md). Do not add facts that are not published there. Edit this
 file, then run build/build-all.py to regenerate index.html, the PDF and the PPTX.
 """
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 EDITION = "2027 Edition"
 DATE = "January 2027"
 
@@ -32,7 +32,7 @@ ORG = {
 GLANCE = [
     ("2021", "Founded in Uthiru, Nairobi"),
     ("21 June 2024", "Constitution adopted"),
-    ("2025", "Registered under the Registrar of Societies, Kenya"),
+    ("2025", "Registered under the Registrar of Societies, Kenya (Reg. No. SOCF-JRSWAJV)"),
     ("13", "Connected programme areas"),
     ("2026-2030", "Five-year strategic framework"),
     ("Kabete, Nairobi", "Office behind N Market"),
@@ -50,7 +50,23 @@ FOUNDER = {
     "name": "Mr. Justus Kubai", "role": "Founder & Executive Director", "photo": "justus-kubai",
     "bio": "Provides overall leadership and strategic direction for the Foundation, coordinates organisational development, oversees programme implementation, develops partnerships and ensures that the Foundation remains focused on its mission and community impact.",
 }
-COFOUNDER = {"name": "Claire Auma", "role": "Co-Founder", "photo": "claire-auma"}
+COFOUNDER = {"name": "Claire Auma", "role": "Co-Founder", "photo": "claire-auma",
+    "bio": "Claire Auma is the Co-Founder of Cistern of Hope Foundation, driven by a passion for community empowerment and improving the lives of vulnerable children, women, youth and families. She is committed to advancing the Foundation's mission of promoting dignity, opportunity, self-reliance and sustainable community development. Through her dedication and contribution, she supports the vision of building stronger, empowered communities and creating lasting change.",
+}
+SECRETARY = {"name": "Margret Gacheri", "role": "Board Secretary", "photo": "margret-gacheri",
+    "bio": "Oversees Board administration, meeting coordination, official documentation and records management. Ensures effective communication, proper documentation of Board resolutions, and supports strong governance, accountability and institutional compliance within the Foundation.",
+}
+TREASURER = {"name": "Christabel Khavere", "role": "Board Treasurer", "photo": "christabel-khavere",
+    "bio": "Oversees the Foundation's financial governance, accountability and transparency. Provides oversight of financial records, budgets, expenditure and financial reporting, ensuring responsible stewardship and proper management of the Foundation's resources in line with its policies and objectives.",
+}
+REG_NO = "SOCF-JRSWAJV"
+FOUNDER_MESSAGE = [
+    "When I founded Cistern of Hope Foundation, my vision was driven by a simple but powerful belief: poverty should never determine a person's future.",
+    "Having witnessed the challenges faced by vulnerable children, young people, women and families in our communities, I felt compelled to be part of the solution. I believe that every individual deserves dignity, opportunity and the support needed to build a better future.",
+    "Our journey is founded on compassion, empowerment and the conviction that lasting change goes beyond providing immediate assistance. It requires creating opportunities, strengthening livelihoods, investing in education and empowering communities to become self-reliant.",
+    "As we continue to grow, I recognize that meaningful transformation cannot be achieved alone. We welcome partners, donors, institutions and individuals who share our vision and are willing to walk alongside the communities we serve.",
+    "Together, we can turn hope into opportunity and opportunity into lasting change.",
+]
 CHAIR = {
     "name": "Henry Onzere", "role": "Chairperson, Board of Directors", "photo": "henry-onzere",
     "bio": "Provides strategic governance and oversight to the Foundation, supporting accountability, responsible decision-making and alignment with the Foundation's mission, values and long-term direction.",
@@ -167,3 +183,5 @@ PATHWAYS = [
     ("Provide in-kind support", "Equipment, learning materials, sanitary products, food support or other practical resources."),
     ("Volunteer or mentor", "Time and skills for outreach, mentorship and documentation, within clear roles and safeguarding expectations."),
 ]
+
+BOARD = [CHAIR, SECRETARY, TREASURER]

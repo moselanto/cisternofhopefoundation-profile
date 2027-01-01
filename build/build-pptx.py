@@ -90,8 +90,18 @@ logo(s, "logo-stacked", 0.65, 0.55, w=2.3)
 text(s, 0.65, 2.95, 5.4, 0.35, [(f"ORGANISATIONAL PROFILE  \u00b7  {C.EDITION.upper()}", 11, YEL, BF, True)])
 tb = text(s, 0.65, 3.4, 5.6, 2.0, [("Restoring hope.", 32, WHITE, HF, True, False, 0), ("Promoting dignity.", 32, WHITE, HF, True, False, 0), ("Building self-reliance.", 32, GREEN, HF, True, False, 0)])
 text(s, 0.65, 5.55, 4.9, 0.8, [(O["descriptor"], 13, LIGHT)])
-text(s, 0.65, 6.75, 5.2, 0.3, [(f"NAIROBI, KENYA  \u00b7  FOUNDED 2021  \u00b7  REGISTERED 2025  \u00b7  {O['web'].upper()}", 8.5, WHITE, BF, True)])
+text(s, 0.65, 6.75, 5.2, 0.3, [(f"NAIROBI, KENYA  \u00b7  FOUNDED 2021  \u00b7  REG. NO. {C.REG_NO}  \u00b7  {O['web'].upper()}", 8.5, WHITE, BF, True)])
 notes(s, "Cistern of Hope Foundation is a community-led organisation in Nairobi, Kenya, working to eradicate poverty through dignity, empowerment and self-reliance.")
+# 2 message from the founder
+s = new(); photo(s, F["photo"], 0.6, 0.6, 3.5, 4.4, "leaders", (0.5, 0.15)); rect(s, 0.6, 5.0, 3.5, 0.06, GREEN)
+text(s, 0.6, 5.2, 3.5, 1.4, [("Justus Kubai", 17, INK, HF, True, False, 2), ("FOUNDER & EXECUTIVE DIRECTOR", 8.5, RED, BF, True, False, 2), (O["name"], 10, MUT)])
+kicker(s, 4.7, 0.55, "Message from the Founder"); title(s, 4.7, 0.9, 8, "A simple but powerful", "belief.", size=26)
+paras = [(C.FOUNDER_MESSAGE[0], 13, GREEN, HF, False, True, 6)] + [(t, 10.8, INK, BF, i == len(C.FOUNDER_MESSAGE) - 2, False, 5) for i, t in enumerate(C.FOUNDER_MESSAGE[1:])]
+text(s, 4.7, 1.75, 8.0, 4.3, paras)
+rect(s, 4.7, 6.08, 8.0, 0.01, H("DFE3DF"))
+text(s, 4.7, 6.15, 8.0, 0.7, [("Justus Kubai", 12.5, INK, HF, True, True, 0), (f"Founder & Executive Director, {O['name']}   \u00b7   {O['motto']}", 9, MUT)])
+footer(s, "Message from the Founder")
+notes(s, "Message from the Founder, Mr. Justus Kubai.")
 # 2 who we are
 s = new(soft=True); kicker(s, 0.6, 0.55, "Who we are"); title(s, 0.6, 0.9, 6.3, "Poverty should not define a person\u2019s", "future.")
 text(s, 0.6, 2.35, 6.2, 1.3, [(O["why"], 13.5, INK)])
@@ -109,19 +119,24 @@ for i, (y, t, d) in enumerate(C.JOURNEY):
     text(s, x, 4.45, 2.3, 2.4, [(y, 19, INK, HF, True, False, 2), (t, 11, cy(i), BF, True, False, 3), (d, 9.8, MUT)])
 footer(s, "Our journey")
 # 4 founder
-s = new(soft=True); kicker(s, 0.6, 0.55, "Founder & leadership"); title(s, 0.6, 0.9, 11, "Led with vision, governed with", "accountability.")
-rect(s, 0.6, 1.95, 7.0, 4.8, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, LINE); rect(s, 0.68, 1.95, 6.84, 0.06, GREEN)
-photo(s, F["photo"], 0.85, 2.25, 2.6, 3.3, "leaders", (0.5, 0.2))
-text(s, 3.7, 2.3, 3.7, 4.3, [(F["role"].upper(), 9, RED, BF, True, False, 2), (F["name"], 23, INK, HF, True, False, 8), (F["bio"], 12, INK)])
-for i, (P_, col) in enumerate([(CF, RED), (CH, BLUE)]):
-    y = 1.95 + i * 2.45; rect(s, 7.9, y, 4.83, 2.3, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, LINE); rect(s, 7.98, y, 4.67, 0.06, col)
-    photo(s, P_["photo"], 8.1, y + 0.22, 1.5, 1.88, "leaders", (0.5, 0.2))
-    text(s, 9.8, y + 0.22, 2.8, 2.0, [(P_["role"].upper(), 8, RED, BF, True, False, 1), (P_["name"], 15, INK, HF, True, False, 3), (P_.get("bio", "Co-founder of the Foundation and part of its executive leadership."), 9, MUT)])
+s = new(soft=True); kicker(s, 0.6, 0.5, "Founder & leadership"); title(s, 0.6, 0.82, 11, "Led with vision, governed with", "accountability.", size=24)
+rect(s, 0.6, 1.6, 6.6, 2.55, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, LINE); rect(s, 0.68, 1.6, 6.44, 0.06, GREEN)
+photo(s, F["photo"], 0.8, 1.82, 1.7, 2.12, "leaders", (0.5, 0.2))
+text(s, 2.7, 1.82, 4.35, 2.3, [(F["role"].upper(), 8.5, RED, BF, True, False, 1), (F["name"], 18, INK, HF, True, False, 4), (F["bio"], 10, INK)])
+rect(s, 7.4, 1.6, 5.33, 2.55, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, LINE); rect(s, 7.48, 1.6, 5.17, 0.06, RED)
+photo(s, CF["photo"], 7.6, 1.82, 1.35, 1.69, "leaders", (0.5, 0.2))
+text(s, 9.1, 1.78, 3.5, 2.35, [(CF["role"].upper(), 8, RED, BF, True, False, 1), (CF["name"], 14, INK, HF, True, False, 2), (CF["bio"], 8.2, MUT)])
+kicker(s, 0.6, 4.35, "Board of Directors")
+for i, (P_, col) in enumerate(zip(C.BOARD, (BLUE, YEL, ORANGE))):
+    x = 0.6 + i * 4.1; y = 4.68
+    rect(s, x, y, 3.96, 2.1, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, LINE); rect(s, x + 0.08, y, 3.8, 0.06, col)
+    photo(s, P_["photo"], x + 0.15, y + 0.22, 1.1, 1.38, "leaders", (0.5, 0.2))
+    text(s, x + 1.38, y + 0.16, 2.5, 1.92, [(P_["role"].upper(), 7.5, RED, BF, True, False, 1), (P_["name"], 12, INK, HF, True, False, 2), (P_["bio"], 7.6, MUT)])
 footer(s, "Founder & leadership")
 # 5 governance & team
 s = new(); kicker(s, 0.6, 0.55, "Governance"); title(s, 0.6, 0.9, 4.8, "How the Foundation is", "governed.")
 text(s, 0.6, 2.0, 4.6, 0.9, [("Our Constitution, adopted on 21 June 2024, provides for annual general meetings, quarterly Board meetings and monthly staff meetings.", 11, MUT)])
-tiers = [("Members", "Annual general meeting", BLUE, False), ("Board of Directors", f"Chairperson: {CH['name']} \u00b7 meets quarterly", RED, False), ("Executive Director", f"{F['name']}, Founder", GREEN, True), ("Management & Operations", "Meets monthly to review progress", ORANGE, False)]
+tiers = [("Members", "Annual general meeting", BLUE, False), ("Board of Directors", f"Chair: {CH['name']} \u00b7 Secretary: {C.SECRETARY['name']} \u00b7 Treasurer: {C.TREASURER['name']}", RED, False), ("Executive Director", f"{F['name']}, Founder", GREEN, True), ("Management & Operations", "Meets monthly to review progress", ORANGE, False)]
 for i, (h, b, col, lead) in enumerate(tiers):
     y = 3.1 + i * 0.95; rect(s, 0.6, y, 4.4, 0.72, GREEN if lead else WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, None if lead else LINE)
     if not lead: rect(s, 0.6, y + 0.06, 0.07, 0.6, col)
@@ -206,26 +221,14 @@ kicker(s, 0.6, 4.6, "Institutional policies"); text(s, 0.6, 4.93, 4.9, 1.9, [(",
 for i, (h, b) in enumerate(C.ACCOUNTABILITY):
     card(s, 5.9 + (i % 2) * 3.46, 0.55 + (i // 2) * 1.75, 3.33, 1.6, h, b, cy(i), hs=12.5, bs=9.3)
 photo(s, "hero-accountability", 5.9, 4.15, 6.83, 2.6); footer(s, "Accountability & safeguarding")
-# 15 partners
-s = new(soft=True); kicker(s, 0.6, 0.55, "Our partners"); title(s, 0.6, 0.9, 6, "Walking", "alongside us.")
-text(s, 0.6, 1.65, 5.8, 1.0, [("Every meaningful journey begins with someone who believes. We are grateful to the churches, communities and individuals who have stood with us.", 11.5, MUT)])
-photo(s, "partner-deliverance-church-feeding", 6.8, 0.5, 2.88, 2.1); photo(s, "partner-warriornotes-shoes", 9.85, 0.5, 2.88, 2.1)
-for i, (nm, lg, t) in enumerate(C.PARTNERS):
-    x = 0.6 + i * 2.47; rect(s, x, 2.95, 2.3, 3.8, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, LINE, 0.04); rect(s, x + 0.08, 2.95, 2.14, 0.06, cy(i))
-    if lg: photo(s, lg, x + 0.2, 3.2, 1.0, 1.0, "partners")
-    else:
-        o = s.shapes.add_shape(MSO_SHAPE.OVAL, Inches(x + 0.2), Inches(3.2), Inches(1.0), Inches(1.0)); o.fill.solid(); o.fill.fore_color.rgb = cy(i); o.line.fill.background()
-        tf = o.text_frame; tf.word_wrap = False; tf.text = "NSK"; r = tf.paragraphs[0].runs[0]; r.font.size = Pt(14); r.font.bold = True; r.font.color.rgb = WHITE; r.font.name = HF
-    text(s, x + 0.2, 4.38, 1.95, 2.35, [(nm, 12, INK, HF, True, False, 3), (t, 9.3, MUT)])
-footer(s, "Our partners")
 # 16 partner with us + contact
 s = new(True); kicker(s, 0.6, 0.55, "Partner with us", True); title(s, 0.6, 0.9, 7, "Help us close the gap between need and", "capacity.", True, 26)
 text(s, 0.6, 2.35, 7, 0.9, [("The demand for support is greater than the resources currently available to us. Responsible partnerships allow us to reach more children, young people, women and widows.", 11.5, LIGHT)])
 for i, (h, b) in enumerate(C.PATHWAYS):
     card(s, 0.6 + (i % 2) * 3.55, 3.3 + (i // 2) * 1.17, 3.4, 1.05, h, b, cy(i), True, 11.5, 8.8, side=True)
 logo(s, "logo-horizontal", 8.3, 0.6, w=4.0)
-rows = [("CALL / WHATSAPP", O["phone"]), ("EMAIL", O["email"]), ("WEBSITE", O["web"]), ("OFFICE", O["office"]), ("POSTAL", O["postal"]), ("FACEBOOK", "Cistern of Hope Foundation")]
+rows = [("CALL / WHATSAPP", O["phone"]), ("EMAIL", O["email"]), ("WEBSITE", O["web"]), ("OFFICE", O["office"]), ("POSTAL", O["postal"]), ("REGISTRATION", f"Reg. No. {C.REG_NO}"), ("FACEBOOK", "Cistern of Hope Foundation")]
 for i, (k, v) in enumerate(rows):
-    y = 2.0 + i * 0.6; text(s, 8.3, y, 1.6, 0.4, [(k, 8.5, YEL, BF, True)]); text(s, 9.95, y - 0.03, 3.0, 0.5, [(v, 11.5, WHITE)]); rect(s, 8.3, y + 0.45, 4.43, 0.01, H("2A2D2B"))
+    y = 1.85 + i * 0.55; text(s, 8.3, y, 1.6, 0.4, [(k, 8.5, YEL, BF, True)]); text(s, 9.95, y - 0.03, 3.0, 0.5, [(v, 11.5, WHITE)]); rect(s, 8.3, y + 0.42, 4.43, 0.01, H("2A2D2B"))
 text(s, 8.3, 5.85, 4.4, 0.5, [(O["motto"], 17, H("E6912B"), BF, True)]); footer(s, "Partner with us", True)
 os.makedirs(os.path.dirname(OUT), exist_ok=True); prs.save(OUT); print("Wrote", OUT, n, "slides", os.path.getsize(OUT) // 1024, "KB")

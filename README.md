@@ -11,7 +11,7 @@ Organisational profile for **Cistern of Hope Foundation** (https://cisternofhope
 These links always point to the latest version. Rebuild and commit both files with every change.
 
 ## Contents
-1 Cover - 2 Contents & at a glance - 3 Who we are (vision, mission, motto) - 4 Our journey 2021-2030 - 5 Founder & leadership - 6 Governance & management team - 7 Values & approach - 8-9 Programme portfolio (13 areas, with photos) - 10 Impact in numbers - 11 Education: three boys back to school - 12 Enterprise & livelihoods - 13 Menstrual dignity - 14 December 2026 outreach - 15 Accountability & safeguarding - 16 Partners - 17 Partner with us & contact. (The PowerPoint has the same sections without the contents page.)
+1 Cover - 2 Contents & at a glance - 3 Message from the Founder - 4 Who we are (vision, mission, motto) - 5 Our journey 2021-2030 - 6 Founder, Co-Founder & Board of Directors - 7 Governance & management team - 8 Values & approach - 9-10 Programme portfolio (13 areas, with photos) - 11 Impact in numbers - 12 Education: three boys back to school - 13 Enterprise & livelihoods - 14 Menstrual dignity - 15 December 2026 outreach - 16 Accountability & safeguarding - 17 Partner with us & contact. (The PowerPoint has the same sections without the contents page.)
 
 ## Structure
 | Path | What |

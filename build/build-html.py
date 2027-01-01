@@ -13,21 +13,28 @@ def ph(name, alt="", cls="ph", folder="photos", style=""):
     return f'<img class="{cls}" src="assets/img/{folder}/{name}.jpg" alt="{e(alt)}"{st}>'
 def foot(n, title, dark=False):
     logo = "logo-compact-white" if dark else "logo-compact"
-    return f'<div class="foot"><img src="assets/img/brand/{logo}.png" alt=""><span>Organisational Profile {e(C.EDITION)} &nbsp;|&nbsp; {e(title)}<span class="pnum">{n:02d}</span></span></div>'
+    return f'<div class="foot"><img src="assets/img/brand/{logo}.png" alt=""><span>Organisational Profile {e(C.EDITION)} &nbsp;|&nbsp; {e(title)}<span class="pnum">{len(P)+1:02d}</span></span></div>'
 P = []
 F, CF, CH, O = C.FOUNDER, C.COFOUNDER, C.CHAIR, C.ORG
 # 1 cover
 P.append(f"""<section class="pg cover" id="cover"><div class="bg">{ph('cover-school-uniforms','The Executive Director with three boys in their new school uniforms at school',cls='')}</div><div class="shade"></div>
 <div class="in"><img class="logo" src="assets/img/brand/logo-stacked.png" alt="{e(O['name'])}: Together for a lasting change">
 <div><div class="ed">Organisational Profile &middot; {e(C.EDITION)}</div><h1>Restoring hope.<br>Promoting dignity.<br><span>Building self-reliance.</span></h1><p class="sub">{e(O['descriptor'])}</p></div>
-<div class="meta">Nairobi, Kenya <i>&bull;</i> Founded 2021 <i>&bull;</i> Registered 2025 <i>&bull;</i> {e(O['web'])}</div></div></section>""")
+<div class="meta">Nairobi, Kenya <i>&bull;</i> Founded 2021 <i>&bull;</i> Reg. No. {e(C.REG_NO)} <i>&bull;</i> {e(O['web'])}</div></div></section>""")
 # 2 contents
-toc = [("Who we are",3),("Our journey",4),("Founder & leadership",5),("Governance & team",6),("Values & approach",7),("Programme portfolio",8),("Impact in numbers",10),("Education: back to school",11),("Enterprise & livelihoods",12),("Dignity for girls",13),("December 2026 outreach",14),("Accountability & safeguarding",15),("Our partners",16),("Partner with us & contact",17)]
+toc = [("Message from the Founder",3),("Who we are",4),("Our journey",5),("Founder & leadership",6),("Governance & team",7),("Values & approach",8),("Programme portfolio",9),("Impact in numbers",11),("Education: back to school",12),("Enterprise & livelihoods",13),("Dignity for girls",14),("December 2026 outreach",15),("Accountability & safeguarding",16),("Partner with us & contact",17)]
 P.append(f"""<section class="pg" id="contents"><div class="grid two split" style="grid-template-columns:1fr 1fr;gap:12mm">
 <div><div class="kicker">Contents</div><h2>Inside this profile</h2><ul class="toc">{''.join(f'<li class="{c(i)}"><span>{n:02d}</span>{e(t)}</li>' for i,(t,n) in enumerate(toc))}</ul>
 <div class="rule"></div><p class="muted" style="font-size:9.4pt">{e(O['origin'])}</p></div>
 <div><div class="kicker">At a glance</div><div class="facts">{''.join(f'<div class="fact {c(i)}"><b>{e(a)}</b><span>{e(b)}</span></div>' for i,(a,b) in enumerate(C.GLANCE))}</div>
 <div style="height:64mm;margin-top:4.5mm" class="fill">{ph('story-community','Community members gathered at a Foundation activity')}</div></div></div>{foot(2,'Contents')}</section>""")
+# 3 message from the founder
+P.append(f"""<section class="pg" id="message"><div class="grid two split" style="grid-template-columns:74mm 1fr;gap:13mm;align-items:start">
+<div><img src="assets/img/leaders/{F['photo']}.jpg" alt="{e(F['name'])}" style="width:74mm;height:93mm;object-fit:cover;object-position:50% 15%;border-radius:3mm;display:block;background:#fff;border-bottom:1.1mm solid var(--green)">
+<div class="rule" style="margin:5mm 0 3mm"></div><h3 style="font-size:15pt;margin:0">Justus Kubai</h3><p style="font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700;margin:1.5mm 0 1mm">Founder &amp; Executive Director</p><p class="muted" style="font-size:9pt;margin:0">{e(O['name'])}</p></div>
+<div><div class="kicker">Message from the Founder</div><h2>A simple but powerful <em>belief.</em></h2>
+<div class="msg">{''.join(f'<p>{e(p)}</p>' for p in C.FOUNDER_MESSAGE)}</div>
+<div class="sig"><b>Justus Kubai</b><span>Founder &amp; Executive Director, {e(O['name'])}</span><i>{e(O['motto'])}</i></div></div></div>{foot(0,'Message from the Founder')}</section>""")
 # 3 who we are
 P.append(f"""<section class="pg soft" id="who"><div class="grid two split" style="grid-template-columns:1.05fr 1fr;gap:11mm">
 <div><div class="kicker">Who we are</div><h2>Poverty should not define a person&rsquo;s <em>future.</em></h2><p class="lede">{e(O['why'])}</p>
@@ -39,17 +46,18 @@ P.append(f"""<section class="pg" id="journey"><div class="grid two split" style=
 <div style="height:64mm" class="fill">{ph('story-01-women-seminar','Women at a Foundation empowerment seminar')}</div></div>
 <div class="tl">{''.join(f'<div class="it {c(i)}"><div class="yr">{e(y)}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i,(y,t,d) in enumerate(C.JOURNEY))}</div>{foot(4,'Our journey')}</section>""")
 # 5 founder
-P.append(f"""<section class="pg soft" id="founder"><div class="kicker">Founder &amp; leadership</div><h2>Led with vision, governed with <em>accountability.</em></h2>
-<div class="grid two split" style="grid-template-columns:1.35fr 1fr;gap:7mm;margin-top:5mm">
-<div class="card person" style="padding:6mm;border-top:1.1mm solid var(--green)"><img src="assets/img/leaders/{F['photo']}.jpg" alt="{e(F['name'])}" style="width:56mm;height:72mm"><div><div class="role">{e(F['role'])}</div><h3 style="font-size:19pt">{e(F['name'])}</h3><div class="rule"></div><p style="font-size:10.4pt">{e(F['bio'])}</p></div></div>
-<div class="grid" style="gap:5mm">
-<div class="card person" style="border-top:1.1mm solid var(--red)"><img src="assets/img/leaders/{CF['photo']}.jpg" alt="{e(CF['name'])}" style="width:30mm;height:37mm"><div><div class="role">{e(CF['role'])}</div><h3>{e(CF['name'])}</h3><p class="muted" style="font-size:8.9pt">Co-founder of the Foundation and part of its executive leadership.</p></div></div>
-<div class="card person" style="border-top:1.1mm solid var(--blue)"><img src="assets/img/leaders/{CH['photo']}.jpg" alt="{e(CH['name'])}" style="width:30mm;height:37mm"><div><div class="role">{e(CH['role'])}</div><h3>{e(CH['name'])}</h3><p class="muted" style="font-size:8.6pt">{e(CH['bio'])}</p></div></div>
-</div></div>{foot(5,'Founder & leadership')}</section>""")
+def bcard(p, col, w=26, hgt=32, fs=8):
+    return f'<div class="card person" style="border-top:1.1mm solid var(--{col});padding:4.2mm"><img src="assets/img/leaders/{p['photo']}.jpg" alt="{e(p['name'])}" style="width:{w}mm;height:{hgt}mm"><div><div class="role">{e(p['role'])}</div><h3 style="font-size:11.5pt;margin:0 0 1.2mm">{e(p['name'])}</h3><p class="muted" style="font-size:{fs}pt;line-height:1.45;margin:0">{e(p['bio'])}</p></div></div>'
+P.append(f"""<section class="pg soft" id="founder"><div class="kicker">Founder &amp; leadership</div><h2 style="margin-bottom:4mm">Led with vision, governed with <em>accountability.</em></h2>
+<div class="grid two split" style="grid-template-columns:1.15fr 1fr;gap:5mm">
+<div class="card person" style="padding:5mm;border-top:1.1mm solid var(--green)"><img src="assets/img/leaders/{F['photo']}.jpg" alt="{e(F['name'])}" style="width:40mm;height:50mm"><div><div class="role">{e(F['role'])}</div><h3 style="font-size:16pt;margin:0 0 1.5mm">{e(F['name'])}</h3><div class="rule" style="margin:2mm 0"></div><p style="font-size:9.4pt;line-height:1.5;margin:0">{e(F['bio'])}</p></div></div>
+{bcard(CF,'red',34,43,8.3)}</div>
+<div class="kicker" style="margin-top:5mm">Board of Directors</div>
+<div class="grid three" style="grid-template-columns:repeat(3,1fr);gap:5mm">{''.join(bcard(p,col) for p,col in zip(C.BOARD,('blue','yel','orange')))}</div>{foot(0,'Founder & leadership')}</section>""")
 # 6 governance & team
 P.append(f"""<section class="pg" id="structure"><div class="grid two split" style="grid-template-columns:1fr 1.4fr;gap:10mm">
 <div><div class="kicker">Governance</div><h2>How the Foundation is <em>governed.</em></h2><p class="muted" style="font-size:9.6pt">Our Constitution, adopted on 21 June 2024, provides for annual general meetings, quarterly Board meetings and monthly staff meetings.</p>
-<div class="org" style="margin-top:5mm"><div class="box c4"><b>Members</b><span>Annual general meeting</span></div><div class="ln"></div><div class="box c2"><b>Board of Directors</b><span>Chairperson: {e(CH['name'])} &middot; meets quarterly</span></div><div class="ln"></div><div class="box lead"><b>Executive Director</b><span>{e(F['name'])}, Founder</span></div><div class="ln"></div><div class="box c3"><b>Management &amp; Operations</b><span>Meets monthly to review progress</span></div></div></div>
+<div class="org" style="margin-top:5mm"><div class="box c4"><b>Members</b><span>Annual general meeting</span></div><div class="ln"></div><div class="box c2"><b>Board of Directors</b><span>Chair: {e(CH['name'])} &middot; Secretary: {e(C.SECRETARY['name'])} &middot; Treasurer: {e(C.TREASURER['name'])}</span></div><div class="ln"></div><div class="box lead"><b>Executive Director</b><span>{e(F['name'])}, Founder</span></div><div class="ln"></div><div class="box c3"><b>Management &amp; Operations</b><span>Meets monthly to review progress</span></div></div></div>
 <div><div class="kicker">Management team</div><div class="grid mgmt" style="grid-template-columns:repeat(5,1fr);gap:3mm">{''.join(f'<div class="mini {c(i)}"><img src="assets/img/leaders/{m["photo"]}.jpg" alt="{e(m["name"])}"><b>{e(m["name"])}</b><span>{e(m["role"])}</span></div>' for i,m in enumerate(C.MANAGEMENT))}</div>
 <div class="grid two" style="gap:3.5mm;margin-top:6mm">{''.join(f'<div class="card bar {c(i+3)}" style="padding:3.4mm 4.4mm"><h3 style="font-size:10.2pt">{e(a)}</h3><p class="muted" style="font-size:8.4pt;margin:0">{e(b)}</p></div>' for i,(a,b) in enumerate(C.GOVERNANCE))}</div></div></div>{foot(6,'Governance & team')}</section>""")
 # 7 values
@@ -96,24 +104,16 @@ P.append(f"""<section class="pg" id="accountability"><div class="grid two split"
 <div class="kicker" style="margin-top:6mm">Institutional policies</div><div class="chips">{''.join(f'<span>{e(m)}</span>' for m in C.POLICIES)}</div></div>
 <div class="grid two" style="gap:4mm;align-content:start">{''.join(f'<div class="card bar {c(i)}"><h3>{e(a)}</h3><p class="muted" style="font-size:8.9pt;margin:0">{e(b)}</p></div>' for i,(a,b) in enumerate(C.ACCOUNTABILITY))}
 <div style="grid-column:span 2;height:54mm" class="fill">{ph('hero-accountability','Foundation activity')}</div></div></div>{foot(15,'Accountability & safeguarding')}</section>""")
-# 16 partners
-def plogo(n, lg):
-    if lg: return f'<img src="assets/img/partners/{lg}.jpg" alt="{e(n)}">'
-    return '<em>' + ''.join(w[0] for w in n.replace('&','').replace(',','').split()[:3]) + '</em>'
-P.append(f"""<section class="pg soft" id="partners"><div class="grid two split" style="grid-template-columns:1fr 1.1fr;gap:9mm;margin-bottom:6mm">
-<div><div class="kicker">Our partners</div><h2>Walking <em>alongside us.</em></h2><p class="muted">Every meaningful journey begins with someone who believes. We are grateful to the churches, communities and individuals who have stood with us.</p></div>
-<div class="grid two" style="gap:4mm;height:56mm"><div class="fill">{ph('partner-deliverance-church-feeding','Children at a Sunday feeding session at Deliverance Church Kabete N')}</div><div class="fill">{ph('partner-warriornotes-shoes','Children with new school shoes')}</div></div></div>
-<div class="grid" style="grid-template-columns:repeat(5,1fr);gap:4mm">{''.join(f'<div class="pc {c(i)}"><div class="lg">{plogo(n,lg)}</div><h3>{e(n)}</h3><p>{e(t)}</p></div>' for i,(n,lg,t) in enumerate(C.PARTNERS))}</div>{foot(16,'Our partners')}</section>""")
 # 17 partner with us + contact
 P.append(f"""<section class="pg dark" id="contact"><div class="grid two split" style="grid-template-columns:1.25fr 1fr;gap:12mm">
 <div><div class="kicker">Partner with us</div><h2>Help us close the gap between need and <em>capacity.</em></h2><p style="color:#b9c0bb">The demand for support is greater than the resources currently available to us. Responsible partnerships allow us to reach more children, young people, women and widows.</p>
 <div class="grid two" style="gap:3.2mm;margin-top:5mm">{''.join(f'<div class="path {c(i)}"><h3>{e(a)}</h3><p>{e(b)}</p></div>' for i,(a,b) in enumerate(C.PATHWAYS))}</div></div>
 <div><img src="assets/img/brand/logo-horizontal.png" alt="{e(O['name'])}" style="width:92mm;margin-bottom:7mm">
-<div class="contact"><div><b>Call / WhatsApp</b><span>{e(O['phone'])}</span></div><div><b>Email</b><span>{e(O['email'])}</span></div><div><b>Website</b><span>{e(O['web'])}</span></div><div><b>Office</b><span>{e(O['office'])}</span></div><div><b>Postal</b><span>{e(O['postal'])}</span></div><div><b>Facebook</b><span>Cistern of Hope Foundation</span></div></div>
+<div class="contact"><div><b>Call / WhatsApp</b><span>{e(O['phone'])}</span></div><div><b>Email</b><span>{e(O['email'])}</span></div><div><b>Website</b><span>{e(O['web'])}</span></div><div><b>Office</b><span>{e(O['office'])}</span></div><div><b>Postal</b><span>{e(O['postal'])}</span></div><div><b>Registration</b><span>Reg. No. {e(C.REG_NO)}</span></div><div><b>Facebook</b><span>Cistern of Hope Foundation</span></div></div>
 <p style="font-family:var(--fb);font-weight:500;color:#E6912B;font-size:14pt;margin-top:8mm">{e(O['motto'])}</p></div></div>{foot(17,'Partner with us',True)}</section>""")
 page = f"""<!doctype html><html lang="en-KE"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(O['name'])} | Organisational Profile {e(C.EDITION)}</title>
-<meta name="description" content="{e(O['name'])} organisational profile: who we are, our journey, leadership, programmes, impact, partners and how to partner with us.">
+<meta name="description" content="{e(O['name'])} organisational profile: who we are, our journey, leadership, programmes, impact and how to partner with us.">
 <meta property="og:title" content="{e(O['name'])} | Organisational Profile"><meta property="og:image" content="assets/img/brand/logo-stacked.png">
 <link rel="icon" href="assets/img/favicon.png"><link rel="stylesheet" href="assets/css/profile.css"></head><body>
 <div class="toolbar"><img src="assets/img/brand/logo-compact-white.png" alt="{e(O['name'])}"><nav><a href="{PDF}" download>Download PDF</a><a class="alt" href="{PPTX}" download>Download PowerPoint</a></nav></div>

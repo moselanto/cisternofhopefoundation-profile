@@ -142,6 +142,9 @@ p{margin-bottom:2.4mm}
 .path{background:#161917;border:1px solid #2a2d2b;border-left:1.2mm solid var(--c);border-radius:0 3mm 3mm 0;padding:3.4mm 4.2mm}
 .path h3{font-size:10.2pt;color:#fff}.path p{font-size:8.2pt;color:#b9c0bb;margin:0}
 /* screen and phone */
+
+.msg p{font-size:10.4pt;line-height:1.62;margin:0 0 3.2mm;color:var(--ink)}.msg p:first-child{font-family:'Noto Serif',Georgia,serif;font-size:12.6pt;line-height:1.5;color:var(--green)}.msg p:last-child{font-weight:700}
+.sig{margin-top:4.5mm;padding-top:3.5mm;border-top:1px solid #dfe3df;display:flex;flex-direction:column;gap:.8mm}.sig b{font-family:'Noto Serif',Georgia,serif;font-size:12.5pt;font-style:italic}.sig span{font-size:8.8pt;color:var(--mut)}.sig i{font-size:9pt;color:var(--orange);font-weight:700;font-style:normal}
 @media screen and (max-width:1160px){.pg{zoom:.75}}
 @media screen and (max-width:900px){
  html{background:#fff}
