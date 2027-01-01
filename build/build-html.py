@@ -17,7 +17,7 @@ def foot(n, title, dark=False):
 P = []
 F, CF, CH, O = C.FOUNDER, C.COFOUNDER, C.CHAIR, C.ORG
 # 1 cover
-P.append(f"""<section class="pg cover" id="cover"><div class="bg">{ph('hero-home','The Executive Director with three boys in new school uniforms and their grandmother',cls='')}</div><div class="shade"></div>
+P.append(f"""<section class="pg cover" id="cover"><div class="bg">{ph('cover-school-uniforms','The Executive Director with three boys in their new school uniforms at school',cls='')}</div><div class="shade"></div>
 <div class="in"><img class="logo" src="assets/img/brand/logo-stacked.png" alt="{e(O['name'])}: Together for a lasting change">
 <div><div class="ed">Organisational Profile &middot; {e(C.EDITION)}</div><h1>Restoring hope.<br>Promoting dignity.<br><span>Building self-reliance.</span></h1><p class="sub">{e(O['descriptor'])}</p></div>
 <div class="meta">Nairobi, Kenya <i>&bull;</i> Founded 2021 <i>&bull;</i> Registered 2025 <i>&bull;</i> {e(O['web'])}</div></div></section>""")

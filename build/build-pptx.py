@@ -75,8 +75,8 @@ def card(s, x, y, w, h, head, body, accent=GREEN, dark=False, hs=13, bs=10, side
 def notes(s, t): s.notes_slide.notes_text_frame.text = t
 O, F, CF, CH = C.ORG, C.FOUNDER, C.COFOUNDER, C.CHAIR
 # 1 cover
-s = new(True); photo(s, "hero-home", 5.9, 0.07, 7.433, 7.43)
-g = rect(s, 5.9, 0.07, 2.2, 7.43, BLACK); g.fill.gradient(); g.fill.gradient_angle = 0
+s = new(True); photo(s, "cover-school-uniforms", 6.45, 0.07, 6.883, 7.43)
+g = rect(s, 6.45, 0.07, 0.9, 7.43, BLACK); g.fill.gradient(); g.fill.gradient_angle = 0
 try:
     from lxml import etree
     A = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
