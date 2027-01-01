@@ -82,9 +82,9 @@ try:
     A = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
     gss = g.fill._xPr.findall(f'.//{A}gs')
     for gs, al in zip(gss, ('100000', '0')):
-        clr = gs[0]
-        for ch in list(clr): clr.remove(ch)
-        clr.set('val', '0B0B0B'); a = etree.SubElement(clr, f'{A}alpha'); a.set('val', al)
+        old = gs[0]; clr = etree.Element(f'{A}srgbClr'); clr.set('val', '0B0B0B')
+        a = etree.SubElement(clr, f'{A}alpha'); a.set('val', al)
+        gs.replace(old, clr)
 except Exception as ex: print('gradient', ex)
 logo(s, "logo-stacked", 0.65, 0.55, w=2.3)
 text(s, 0.65, 2.95, 5.4, 0.35, [(f"ORGANISATIONAL PROFILE  \u00b7  {C.EDITION.upper()}", 11, YEL, BF, True)])
