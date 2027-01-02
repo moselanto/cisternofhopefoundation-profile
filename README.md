@@ -3,7 +3,7 @@
 Organisational profile for **Cistern of Hope Foundation** (https://cisternofhopefoundation.org), built by Pimofy Digital. Current version: **1.0.0** (see `CHANGELOG.md`).
 
 ## Download
-- **PDF profile (A4 landscape, 17 pages):** [dist/Cistern-of-Hope-Foundation-Profile.pdf](dist/Cistern-of-Hope-Foundation-Profile.pdf) - to email or share with donors and partners.
+- **PDF profile (A4 landscape, 18 pages):** [dist/Cistern-of-Hope-Foundation-Profile.pdf](dist/Cistern-of-Hope-Foundation-Profile.pdf) - to email or share with donors and partners.
 - **PowerPoint presentation (16:9, 16 slides, editable):** [dist/Cistern-of-Hope-Foundation-Profile.pptx](dist/Cistern-of-Hope-Foundation-Profile.pptx) - to present in meetings. Speaker notes on slide 1.
 - **Web profile:** https://moselanto.github.io/cisternofhopefoundation-profile/ (GitHub Pages: Settings > Pages > Deploy from a branch > `main` / `/ (root)`), with Download PDF and Download PowerPoint buttons.
 - Direct download links (work even without Pages): https://github.com/moselanto/cisternofhopefoundation-profile/raw/main/dist/Cistern-of-Hope-Foundation-Profile.pdf and https://github.com/moselanto/cisternofhopefoundation-profile/raw/main/dist/Cistern-of-Hope-Foundation-Profile.pptx
@@ -11,7 +11,7 @@ Organisational profile for **Cistern of Hope Foundation** (https://cisternofhope
 These links always point to the latest version. Rebuild and commit both files with every change.
 
 ## Contents
-1 Cover - 2 Contents & at a glance - 3 Message from the Founder - 4 Who we are (vision, mission, motto) - 5 Our journey 2021-2030 - 6 Founder, Co-Founder & Board of Directors - 7 Governance & management team - 8 Values & approach - 9-10 Programme portfolio (13 areas, with photos) - 11 Impact in numbers - 12 Education: three boys back to school - 13 Enterprise & livelihoods - 14 Menstrual dignity - 15 December 2026 outreach - 16 Accountability & safeguarding - 17 Partner with us & contact. (The PowerPoint has the same sections without the contents page.)
+1 Front cover (PDF and web only) - 2 Title page - 3 Contents & at a glance - 4 Message from the Founder - 5 Who we are (vision, mission, motto) - 6 Our journey 2021-2030 - 7 Founder, Co-Founder & Board of Directors - 8 Governance & management team - 9 Values & approach - 10-11 Programme portfolio (13 areas, with photos) - 12 Impact in numbers - 13 Education: three boys back to school - 14 Enterprise & livelihoods - 15 Menstrual dignity - 16 December 2026 outreach - 17 Accountability & safeguarding - 18 Partner with us & contact. (The PowerPoint starts at the title page and has no contents page.)
 
 ## Structure
 | Path | What |

@@ -16,13 +16,25 @@ def foot(n, title, dark=False):
     return f'<div class="foot"><img src="assets/img/brand/{logo}.png" alt=""><span>Organisational Profile {e(C.EDITION)} &nbsp;|&nbsp; {e(title)}<span class="pnum">{len(P)+1:02d}</span></span></div>'
 P = []
 F, CF, CH, O = C.FOUNDER, C.COFOUNDER, C.CHAIR, C.ORG
+# 0 front cover
+P.append(f"""<section class="pg front" id="front">
+<div class="fc-photo"><img src="assets/img/photos/front-cover-outreach.jpg" alt="December 2026 outreach: the Foundation standing with Mama Anne and her family"></div>
+<div class="fc-top"><img class="fc-logo" src="assets/img/brand/logo-horizontal-white.png" alt="{e(O['name'])}"><span class="fc-ed">2027 Edition</span></div>
+<p class="fc-cap">December 2026 outreach &middot; Standing with Mama Anne and her family</p>
+<div class="fc-stripe"></div>
+<div class="fc-band"><div class="fc-title"><div class="fc-kick">{e(O['name'])} &middot; Nairobi, Kenya</div>
+<h1>Organisational Profile <span>2027</span></h1>
+<p class="fc-tag">Restoring hope <i>&bull;</i> Promoting dignity <i>&bull;</i> Building self-reliance</p></div>
+<div class="fc-info"><img src="assets/img/brand/qr-website.png" alt="QR code linking to cisternofhopefoundation.org"><div><b>www.{e(O['web'])}</b><span>{e(O['email'])}</span><span>Reg. No. {e(C.REG_NO)}</span><em>{e(O['motto'])}</em></div></div></div>
+</section>""")
+
 # 1 cover
 P.append(f"""<section class="pg cover" id="cover"><div class="bg">{ph('cover-school-uniforms','The Executive Director with three boys in their new school uniforms at school',cls='')}</div><div class="shade"></div>
 <div class="in"><img class="logo" src="assets/img/brand/logo-stacked.png" alt="{e(O['name'])}: Together for a lasting change">
 <div><div class="ed">Organisational Profile &middot; {e(C.EDITION)}</div><h1>Restoring hope.<br>Promoting dignity.<br><span>Building self-reliance.</span></h1><p class="sub">{e(O['descriptor'])}</p><a class="web" href="https://{e(O['web'])}">www.{e(O['web'])}</a></div>
 <div class="meta">Nairobi, Kenya <i>&bull;</i> Founded 2021 <i>&bull;</i> Reg. No. {e(C.REG_NO)}</div></div></section>""")
 # 2 contents
-toc = [("Message from the Founder",3),("Who we are",4),("Our journey",5),("Founder & leadership",6),("Governance & team",7),("Values & approach",8),("Programme portfolio",9),("Impact in numbers",11),("Education: back to school",12),("Enterprise & livelihoods",13),("Dignity for girls",14),("December 2026 outreach",15),("Accountability & safeguarding",16),("Partner with us & contact",17)]
+toc = [("Message from the Founder",4),("Who we are",5),("Our journey",6),("Founder & leadership",7),("Governance & team",8),("Values & approach",9),("Programme portfolio",10),("Impact in numbers",12),("Education: back to school",13),("Enterprise & livelihoods",14),("Dignity for girls",15),("December 2026 outreach",16),("Accountability & safeguarding",17),("Partner with us & contact",18)]
 P.append(f"""<section class="pg" id="contents"><div class="grid two split" style="grid-template-columns:1fr 1fr;gap:12mm">
 <div><div class="kicker">Contents</div><h2>Inside this profile</h2><ul class="toc">{''.join(f'<li class="{c(i)}"><span>{n:02d}</span>{e(t)}</li>' for i,(t,n) in enumerate(toc))}</ul>
 <div class="rule"></div><p class="muted" style="font-size:9.4pt">{e(O['origin'])}</p></div>

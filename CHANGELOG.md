@@ -8,6 +8,7 @@ Changes requested after the Foundation's review:
 - Registration number SOCF-JRSWAJV on the cover, at-a-glance facts and contact page.
 - Partners page removed from this profile at the Foundation's request.
 - Journey 2025 milestone now covers registration only (unrelated school shoes text removed); 2024 milestone no longer mentions supporters from Australia.
+- New front cover for the PDF: full-width December 2026 outreach photo, white logo, five-colour stripe, title band with website, email, registration number and a QR code to the website. The previous cover stays as the title page.
 - Impact: 6 widows supported with food donations every month (was 3).
 - New photos: Message from the Founder (Mr. Kubai), Who we are (child in a doorway), Our journey (COVID-19 food pack).
 - All leader portraits on a uniform white background; new cover photo.
