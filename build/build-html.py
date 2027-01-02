@@ -18,14 +18,13 @@ P = []
 F, CF, CH, O = C.FOUNDER, C.COFOUNDER, C.CHAIR, C.ORG
 # 0 front cover
 P.append(f"""<section class="pg front" id="front">
-<div class="fc-photo"><img src="assets/img/photos/front-cover-outreach.jpg" alt="December 2026 outreach: the Foundation standing with Mama Anne and her family"></div>
-<div class="fc-top"><img class="fc-logo" src="assets/img/brand/logo-horizontal-white.png" alt="{e(O['name'])}"><span class="fc-ed">2027 Edition</span></div>
-<p class="fc-cap">December 2026 outreach &middot; Standing with Mama Anne and her family</p>
+<div class="fc-photo"><img src="assets/img/photos/front-cover-outreach.jpg" alt="The Foundation with a family it supports, outside their home"></div>
+<div class="fc-top"><img class="fc-logo" src="assets/img/brand/logo-horizontal-white.png" alt="{e(O['name'])}"><div class="fc-ed"><b>2027</b><span>Edition</span></div></div>
 <div class="fc-stripe"></div>
-<div class="fc-band"><div class="fc-title"><div class="fc-kick">{e(O['name'])} &middot; Nairobi, Kenya</div>
-<h1>Organisational Profile <span>2027</span></h1>
-<p class="fc-tag">Restoring hope <i>&bull;</i> Promoting dignity <i>&bull;</i> Building self-reliance</p></div>
-<div class="fc-info"><img src="assets/img/brand/qr-website.png" alt="QR code linking to cisternofhopefoundation.org"><div><b>www.{e(O['web'])}</b><span>{e(O['email'])}</span><span>Reg. No. {e(C.REG_NO)}</span><em>{e(O['motto'])}</em></div></div></div>
+<div class="fc-band"><div class="fc-title"><div class="fc-kick">Organisational Profile 2027</div>
+<h1>Together for a<br><span>lasting change.</span></h1>
+<p class="fc-sub">{e(O['name'])} <i></i> Nairobi, Kenya <i></i> Reg. No. {e(C.REG_NO)}</p></div>
+<div class="fc-info"><img src="assets/img/brand/qr-website.png" alt="QR code linking to cisternofhopefoundation.org"><div><small>Scan to visit</small><b>www.{e(O['web'])}</b><span>{e(O['email'])}</span></div></div></div>
 </section>""")
 
 # 1 cover
