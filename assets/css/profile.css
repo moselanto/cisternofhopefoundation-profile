@@ -189,3 +189,14 @@ p{margin-bottom:2.4mm}
 @media print{html,body{background:none}.toolbar{display:none}.pg{margin:0;box-shadow:none;break-after:page;zoom:1}.pg:last-child{break-after:auto}}
 
 .mgmt .mini img{height:34mm}.mgmt .mini b{font-size:8.6pt;line-height:1.2}.mgmt .mini span{font-size:7.2pt;line-height:1.3}
+
+/* cover contact strip (v1.3) */
+.cover .logo{width:52mm}.cover h1{font-size:29pt;margin-bottom:4mm}.cover .web{margin-top:4mm}
+.cv-contact{display:grid;grid-template-columns:auto auto auto;gap:9mm;align-items:center;margin-top:4.5mm;padding-top:4.5mm;border-top:.3mm solid #2f3431;width:max-content}
+.cv-contact>div{display:flex;flex-direction:column;gap:1.2mm}
+.cv-contact small{font-size:6.6pt;letter-spacing:.24em;text-transform:uppercase;color:var(--yel);font-weight:700}
+.cv-contact b{font-size:10pt;color:#fff;font-weight:700}
+.cv-contact .cv-qr{flex-direction:row;align-items:center;gap:3mm;padding-left:9mm;border-left:.3mm solid #2f3431}
+.cv-qr img{width:19mm;height:19mm;background:#fff;padding:1.2mm;border-radius:1.5mm;display:block}
+.cover .meta{max-width:none;white-space:nowrap;gap:1.5mm 4mm;letter-spacing:.14em}
+@media screen and (max-width:700px){.cv-contact{grid-template-columns:1fr;width:auto}.cv-contact .cv-qr{padding-left:0;border-left:0}}

@@ -74,28 +74,6 @@ def card(s, x, y, w, h, head, body, accent=GREEN, dark=False, hs=13, bs=10, side
     text(s, x + 0.22, y + 0.18, w - 0.42, h - 0.3, [(head, hs, WHITE if dark else INK, HF, True, False, 3), (body, bs, LIGHT if dark else MUT)])
 def notes(s, t): s.notes_slide.notes_text_frame.text = t
 O, F, CF, CH = C.ORG, C.FOUNDER, C.COFOUNDER, C.CHAIR
-# 0 front cover (matches the PDF front cover)
-s = new(); PH_H = 5.2
-photo(s, "front-cover-outreach-slide", 0, 0, 13.333, PH_H, "photos", (0.5, 0.5))
-def _fade(shape, stops):
-    from lxml import etree
-    A = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
-    for gs, al in zip(shape.fill._xPr.findall(f'.//{A}gs'), stops):
-        old = gs[0]; clr = etree.Element(f'{A}srgbClr'); clr.set('val', '0B0B0B')
-        a = etree.SubElement(clr, f'{A}alpha'); a.set('val', al); gs.replace(old, clr)
-logo(s, "logo-horizontal-white", 0.72, 0.5, w=3.35)
-text(s, 10.6, 0.42, 1.95, 0.9, [("2027", 25, WHITE, HF, True, False, 0), ("E D I T I O N", 7.5, WHITE, BF, True)], align=PP_ALIGN.RIGHT)
-rect(s, 12.62, 0.5, 0.035, 0.78, YEL)
-for i, col in enumerate(STRIPE): rect(s, i * 13.333 / 5, PH_H, 13.333 / 5 + 0.01, 0.09, col)
-rect(s, 0.72, 5.72, 0.36, 0.025, GREEN)
-text(s, 1.2, 5.6, 6.0, 0.3, [("O R G A N I S A T I O N A L   P R O F I L E   2 0 2 7", 8, GREEN, BF, True)])
-text(s, 0.68, 5.86, 7.6, 1.15, [("Together for a", 31, INK, HF, True, False, 0), ("lasting change.", 31, GREEN, HF, True, False, 0)])
-text(s, 0.72, 6.98, 7.9, 0.3, [(f"CISTERN OF HOPE FOUNDATION   \u2022   NAIROBI, KENYA   \u2022   REG. NO. {C.REG_NO}", 8, MUT, BF, False)])
-rect(s, 8.7, 5.72, 0.012, 1.35, LINE)
-s.shapes.add_picture(P("brand", "qr-website.png"), Inches(9.1), Inches(5.83), Inches(1.08), Inches(1.08))
-text(s, 10.38, 5.9, 2.75, 1.0, [("S C A N   T O   V I S I T", 7.5, ORANGE, BF, True, False, 3), (f"www.{O['web']}", 10.5, INK, BF, True, False, 2), (O["email"], 9, MUT)])
-notes(s, "Organisational Profile 2027. Cistern of Hope Foundation, Nairobi, Kenya. Together for a lasting change.")
-
 # 1 cover
 s = new(True); photo(s, "cover-school-uniforms", 6.45, 0.07, 6.883, 7.43)
 g = rect(s, 6.45, 0.07, 0.9, 7.43, BLACK); g.fill.gradient(); g.fill.gradient_angle = 0
@@ -108,13 +86,19 @@ try:
         a = etree.SubElement(clr, f'{A}alpha'); a.set('val', al)
         gs.replace(old, clr)
 except Exception as ex: print('gradient', ex)
-logo(s, "logo-stacked", 0.65, 0.55, w=2.3)
-text(s, 0.65, 2.95, 5.4, 0.35, [(f"ORGANISATIONAL PROFILE  \u00b7  {C.EDITION.upper()}", 11, YEL, BF, True)])
-tb = text(s, 0.65, 3.4, 5.6, 2.0, [("Restoring hope.", 32, WHITE, HF, True, False, 0), ("Promoting dignity.", 32, WHITE, HF, True, False, 0), ("Building self-reliance.", 32, GREEN, HF, True, False, 0)])
-text(s, 0.65, 5.4, 4.9, 0.8, [(O["descriptor"], 13, LIGHT)])
-wb = rect(s, 0.65, 6.2, 3.55, 0.42, BLACK, MSO_SHAPE.ROUNDED_RECTANGLE); wb.line.color.rgb = YEL; wb.line.width = Pt(1.25); wb.adjustments[0] = 0.5
-text(s, 0.65, 6.24, 3.55, 0.34, [(f"www.{O['web']}", 12.5, WHITE, BF, True)], align=PP_ALIGN.CENTER)
-text(s, 0.65, 6.85, 5.2, 0.3, [(f"NAIROBI, KENYA  \u00b7  FOUNDED 2021  \u00b7  REG. NO. {C.REG_NO}", 8.5, WHITE, BF, True)])
+logo(s, "logo-stacked", 0.65, 0.42, w=1.95)
+text(s, 0.65, 2.5, 5.4, 0.35, [(f"ORGANISATIONAL PROFILE  \u00b7  {C.EDITION.upper()}", 11, YEL, BF, True)])
+tb = text(s, 0.65, 2.88, 5.7, 1.8, [("Restoring hope.", 29, WHITE, HF, True, False, 0), ("Promoting dignity.", 29, WHITE, HF, True, False, 0), ("Building self-reliance.", 29, GREEN, HF, True, False, 0)])
+text(s, 0.65, 4.62, 4.9, 0.7, [(O["descriptor"], 12, LIGHT)])
+wb = rect(s, 0.65, 5.32, 3.55, 0.42, BLACK, MSO_SHAPE.ROUNDED_RECTANGLE); wb.line.color.rgb = YEL; wb.line.width = Pt(1.25); wb.adjustments[0] = 0.5
+text(s, 0.65, 5.36, 3.55, 0.34, [(f"www.{O['web']}", 12.5, WHITE, BF, True)], align=PP_ALIGN.CENTER)
+text(s, 0.65, 5.92, 5.2, 0.3, [(f"NAIROBI, KENYA  \u00b7  FOUNDED 2021  \u00b7  REG. NO. {C.REG_NO}", 8.5, WHITE, BF, True)])
+rect(s, 0.65, 6.33, 5.55, 0.012, H("2F3431"))
+text(s, 0.65, 6.5, 2.5, 0.7, [("E M A I L   A D D R E S S", 7.5, YEL, BF, True, False, 3), (O["email"], 10.5, WHITE, BF, True)])
+text(s, 3.2, 6.5, 1.8, 0.7, [("C O N T A C T", 7.5, YEL, BF, True, False, 3), (O["phone"], 10.5, WHITE, BF, True)])
+rect(s, 5.05, 6.48, 0.012, 0.82, H("2F3431"))
+rect(s, 5.2, 6.43, 0.86, 0.86, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE).adjustments[0] = 0.08
+s.shapes.add_picture(P("brand", "qr-website.png"), Inches(5.25), Inches(6.48), Inches(0.76), Inches(0.76))
 notes(s, "Cistern of Hope Foundation is a community-led organisation in Nairobi, Kenya, working to eradicate poverty through dignity, empowerment and self-reliance.")
 # 2 message from the founder
 s = new(); photo(s, "justus-kubai-message", 0.6, 0.6, 3.5, 4.4, "leaders", (0.5, 0.1)); rect(s, 0.6, 5.0, 3.5, 0.06, GREEN)
@@ -231,7 +215,7 @@ s = new(soft=True); kicker(s, 0.6, 0.55, "Impact stories \u00b7 Enterprise & liv
 text(s, 0.6, 1.62, 11.5, 0.6, [("We measure progress not simply by the number of people trained, but by the extent to which those we support sustain and grow viable economic activities.", 11.5, MUT)])
 stories(s, C.STORIES_ENT, 2.35, 2.45, 4); footer(s, "Enterprise & livelihoods")
 # 12 dignity
-s = new(); kicker(s, 0.6, 0.55, "Impact stories \u00b7 Dignity"); title(s, 0.6, 0.9, 12, "So that a period never keeps a girl", "from learning.")
+s = new(); kicker(s, 0.6, 0.55, "Impact stories \u00b7 Dignity"); title(s, 0.6, 0.9, 12, "Monthly sanitary pads", "donations.")
 text(s, 0.6, 1.62, 11.6, 0.6, [("Every month we provide sanitary pads to around 200 girls, reducing absenteeism, discomfort and stigma, and supporting continued participation in school and community life.", 11.5, MUT)])
 stories(s, C.STORIES_DIGNITY, 2.35, 2.8, 3, 1); footer(s, "Dignity for girls")
 # 13 december

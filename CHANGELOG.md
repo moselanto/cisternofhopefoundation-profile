@@ -1,5 +1,10 @@
 # Changelog
 
+## 2027-01-02 (evening) - cover and dignity page
+- The Foundation prefers the original cover: the added outreach front cover is removed from the PDF and the PowerPoint (PDF 17 pages, PowerPoint 16 slides). Contents page renumbered.
+- The cover now has a contact strip at the bottom: email address, contact number and a QR code to the website.
+- Dignity page heading changed to "Monthly sanitary pads donations."
+
 ## 1.1.0 - 1 January 2027
 Changes requested after the Foundation's review:
 - New page: Message from the Founder, Mr. Justus Kubai.

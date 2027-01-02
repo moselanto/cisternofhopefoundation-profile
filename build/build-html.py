@@ -16,24 +16,13 @@ def foot(n, title, dark=False):
     return f'<div class="foot"><img src="assets/img/brand/{logo}.png" alt=""><span>Organisational Profile {e(C.EDITION)} &nbsp;|&nbsp; {e(title)}<span class="pnum">{len(P)+1:02d}</span></span></div>'
 P = []
 F, CF, CH, O = C.FOUNDER, C.COFOUNDER, C.CHAIR, C.ORG
-# 0 front cover
-P.append(f"""<section class="pg front" id="front">
-<div class="fc-photo"><img src="assets/img/photos/front-cover-outreach.jpg" alt="The Foundation with a family it supports, outside their home"></div>
-<div class="fc-top"><img class="fc-logo" src="assets/img/brand/logo-horizontal-white.png" alt="{e(O['name'])}"><div class="fc-ed"><b>2027</b><span>Edition</span></div></div>
-<div class="fc-stripe"></div>
-<div class="fc-band"><div class="fc-title"><div class="fc-kick">Organisational Profile 2027</div>
-<h1>Together for a<br><span>lasting change.</span></h1>
-<p class="fc-sub">{e(O['name'])} <i></i> Nairobi, Kenya <i></i> Reg. No. {e(C.REG_NO)}</p></div>
-<div class="fc-info"><img src="assets/img/brand/qr-website.png" alt="QR code linking to cisternofhopefoundation.org"><div><small>Scan to visit</small><b>www.{e(O['web'])}</b><span>{e(O['email'])}</span></div></div></div>
-</section>""")
-
 # 1 cover
 P.append(f"""<section class="pg cover" id="cover"><div class="bg">{ph('cover-school-uniforms','The Executive Director with three boys in their new school uniforms at school',cls='')}</div><div class="shade"></div>
 <div class="in"><img class="logo" src="assets/img/brand/logo-stacked.png" alt="{e(O['name'])}: Together for a lasting change">
 <div><div class="ed">Organisational Profile &middot; {e(C.EDITION)}</div><h1>Restoring hope.<br>Promoting dignity.<br><span>Building self-reliance.</span></h1><p class="sub">{e(O['descriptor'])}</p><a class="web" href="https://{e(O['web'])}">www.{e(O['web'])}</a></div>
-<div class="meta">Nairobi, Kenya <i>&bull;</i> Founded 2021 <i>&bull;</i> Reg. No. {e(C.REG_NO)}</div></div></section>""")
+<div><div class="meta">Nairobi, Kenya <i>&bull;</i> Founded 2021 <i>&bull;</i> Reg. No. {e(C.REG_NO)}</div><div class="cv-contact"><div><small>Email address</small><b>{e(O['email'])}</b></div><div><small>Contact</small><b>{e(O['phone'])}</b></div><div class="cv-qr"><img src="assets/img/brand/qr-website.png" alt="QR code linking to cisternofhopefoundation.org"></div></div></div></div></section>""")
 # 2 contents
-toc = [("Message from the Founder",4),("Who we are",5),("Our journey",6),("Founder & leadership",7),("Governance & team",8),("Values & approach",9),("Programme portfolio",10),("Impact in numbers",12),("Education: back to school",13),("Enterprise & livelihoods",14),("Dignity for girls",15),("December 2026 outreach",16),("Accountability & safeguarding",17),("Partner with us & contact",18)]
+toc = [("Message from the Founder",3),("Who we are",4),("Our journey",5),("Founder & leadership",6),("Governance & team",7),("Values & approach",8),("Programme portfolio",9),("Impact in numbers",11),("Education: back to school",12),("Enterprise & livelihoods",13),("Dignity for girls",14),("December 2026 outreach",15),("Accountability & safeguarding",16),("Partner with us & contact",17)]
 P.append(f"""<section class="pg" id="contents"><div class="grid two split" style="grid-template-columns:1fr 1fr;gap:12mm">
 <div><div class="kicker">Contents</div><h2>Inside this profile</h2><ul class="toc">{''.join(f'<li class="{c(i)}"><span>{n:02d}</span>{e(t)}</li>' for i,(t,n) in enumerate(toc))}</ul>
 <div class="rule"></div><p class="muted" style="font-size:9.4pt">{e(O['origin'])}</p></div>
@@ -102,7 +91,7 @@ P.append(f"""<section class="pg soft" id="enterprise"><div class="kicker">Impact
 <div class="grid four" style="margin-top:5mm">{''.join(f'<div class="sc {c(i)}">{ph(img,n,cls="")}<div><h3>{e(n)}</h3><p>{e(t)}</p></div></div>' for i,(n,img,t) in enumerate(C.STORIES_ENT))}</div>{foot(12,'Enterprise & livelihoods')}</section>""")
 # 13 dignity
 P.append(f"""<section class="pg" id="dignity"><div class="grid two split" style="grid-template-columns:1fr 2fr;gap:9mm">
-<div><div class="kicker">Impact stories &middot; Dignity</div><h2>So that a period never keeps a girl <em>from learning.</em></h2><p class="lede" style="font-size:11.2pt">Every month we provide sanitary pads to around 200 girls, reducing absenteeism, discomfort and stigma, and supporting continued participation in school and community life.</p></div>
+<div><div class="kicker">Impact stories &middot; Dignity</div><h2>Monthly sanitary pads <em>donations.</em></h2><p class="lede" style="font-size:11.2pt">Every month we provide sanitary pads to around 200 girls, reducing absenteeism, discomfort and stigma, and supporting continued participation in school and community life.</p></div>
 <div class="grid three">{''.join(f'<div class="sc {c(i+1)}">{ph(img,n,cls="",style="height:92mm")}<div><h3>{e(n)}</h3><p>{e(t)}</p></div></div>' for i,(n,img,t) in enumerate(C.STORIES_DIGNITY))}</div></div>{foot(13,'Dignity for girls')}</section>""")
 # 14 december
 P.append(f"""<section class="pg soft" id="december"><div class="kicker">December 2026 outreach</div><h2>Standing with widows and children <em>who need it most.</em></h2>
