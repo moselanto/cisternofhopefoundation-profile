@@ -74,6 +74,28 @@ def card(s, x, y, w, h, head, body, accent=GREEN, dark=False, hs=13, bs=10, side
     text(s, x + 0.22, y + 0.18, w - 0.42, h - 0.3, [(head, hs, WHITE if dark else INK, HF, True, False, 3), (body, bs, LIGHT if dark else MUT)])
 def notes(s, t): s.notes_slide.notes_text_frame.text = t
 O, F, CF, CH = C.ORG, C.FOUNDER, C.COFOUNDER, C.CHAIR
+# 0 front cover (matches the PDF front cover)
+s = new(); PH_H = 5.2
+photo(s, "front-cover-outreach-slide", 0, 0, 13.333, PH_H, "photos", (0.5, 0.5))
+def _fade(shape, stops):
+    from lxml import etree
+    A = '{http://schemas.openxmlformats.org/drawingml/2006/main}'
+    for gs, al in zip(shape.fill._xPr.findall(f'.//{A}gs'), stops):
+        old = gs[0]; clr = etree.Element(f'{A}srgbClr'); clr.set('val', '0B0B0B')
+        a = etree.SubElement(clr, f'{A}alpha'); a.set('val', al); gs.replace(old, clr)
+logo(s, "logo-horizontal-white", 0.72, 0.5, w=3.35)
+text(s, 10.6, 0.42, 1.95, 0.9, [("2027", 25, WHITE, HF, True, False, 0), ("E D I T I O N", 7.5, WHITE, BF, True)], align=PP_ALIGN.RIGHT)
+rect(s, 12.62, 0.5, 0.035, 0.78, YEL)
+for i, col in enumerate(STRIPE): rect(s, i * 13.333 / 5, PH_H, 13.333 / 5 + 0.01, 0.09, col)
+rect(s, 0.72, 5.72, 0.36, 0.025, GREEN)
+text(s, 1.2, 5.6, 6.0, 0.3, [("O R G A N I S A T I O N A L   P R O F I L E   2 0 2 7", 8, GREEN, BF, True)])
+text(s, 0.68, 5.86, 7.6, 1.15, [("Together for a", 31, INK, HF, True, False, 0), ("lasting change.", 31, GREEN, HF, True, False, 0)])
+text(s, 0.72, 6.98, 7.9, 0.3, [(f"CISTERN OF HOPE FOUNDATION   \u2022   NAIROBI, KENYA   \u2022   REG. NO. {C.REG_NO}", 8, MUT, BF, False)])
+rect(s, 8.7, 5.72, 0.012, 1.35, LINE)
+s.shapes.add_picture(P("brand", "qr-website.png"), Inches(9.1), Inches(5.83), Inches(1.08), Inches(1.08))
+text(s, 10.38, 5.9, 2.75, 1.0, [("S C A N   T O   V I S I T", 7.5, ORANGE, BF, True, False, 3), (f"www.{O['web']}", 10.5, INK, BF, True, False, 2), (O["email"], 9, MUT)])
+notes(s, "Organisational Profile 2027. Cistern of Hope Foundation, Nairobi, Kenya. Together for a lasting change.")
+
 # 1 cover
 s = new(True); photo(s, "cover-school-uniforms", 6.45, 0.07, 6.883, 7.43)
 g = rect(s, 6.45, 0.07, 0.9, 7.43, BLACK); g.fill.gradient(); g.fill.gradient_angle = 0
