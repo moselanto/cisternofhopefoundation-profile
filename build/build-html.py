@@ -30,7 +30,7 @@ P.append(f"""<section class="pg" id="contents"><div class="grid two split" style
 <div style="height:64mm;margin-top:4.5mm" class="fill">{ph('story-community','Community members gathered at a Foundation activity')}</div></div></div>{foot(2,'Contents')}</section>""")
 # 3 message from the founder
 P.append(f"""<section class="pg" id="message"><div class="grid two split" style="grid-template-columns:74mm 1fr;gap:13mm;align-items:start">
-<div><img src="assets/img/leaders/{F['photo']}.jpg" alt="{e(F['name'])}" style="width:74mm;height:93mm;object-fit:cover;object-position:50% 15%;border-radius:3mm;display:block;background:#fff;border-bottom:1.1mm solid var(--green)">
+<div><img src="assets/img/leaders/justus-kubai-message.jpg" alt="{e(F['name'])}, Founder and Executive Director" style="width:74mm;height:93mm;object-fit:cover;object-position:50% 10%;border-radius:3mm;display:block;background:#fff;border-bottom:1.1mm solid var(--green)">
 <div class="rule" style="margin:5mm 0 3mm"></div><h3 style="font-size:15pt;margin:0">Justus Kubai</h3><p style="font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--red);font-weight:700;margin:1.5mm 0 1mm">Founder &amp; Executive Director</p><p class="muted" style="font-size:9pt;margin:0">{e(O['name'])}</p></div>
 <div><div class="kicker">Message from the Founder</div><h2>A simple but powerful <em>belief.</em></h2>
 <div class="msg">{''.join(f'<p>{e(p)}</p>' for p in C.FOUNDER_MESSAGE)}</div>
@@ -39,11 +39,11 @@ P.append(f"""<section class="pg" id="message"><div class="grid two split" style=
 P.append(f"""<section class="pg soft" id="who"><div class="grid two split" style="grid-template-columns:1.05fr 1fr;gap:11mm">
 <div><div class="kicker">Who we are</div><h2>Poverty should not define a person&rsquo;s <em>future.</em></h2><p class="lede">{e(O['why'])}</p>
 <div class="grid vmm" style="gap:3.5mm;margin-top:6mm"><div class="card c1"><h3>Vision</h3><p>{e(O['vision'])}</p></div><div class="card c2"><h3>Mission</h3><p>{e(O['mission'])}</p></div><div class="card c3"><h3>Motto</h3><p>{e(O['motto'])}</p></div></div></div>
-<div style="height:163mm" class="fill">{ph('hero-about','Foundation team and community members')}</div></div>{foot(3,'Who we are')}</section>""")
+<div style="height:163mm" class="fill">{ph('who-child-doorway','A young child laughing in the doorway of a mud-walled home')}</div></div>{foot(3,'Who we are')}</section>""")
 # 4 journey
 P.append(f"""<section class="pg" id="journey"><div class="grid two split" style="grid-template-columns:1.25fr 1fr;gap:10mm;margin-bottom:9mm">
 <div><div class="kicker">Our journey</div><h2>From a local response to a growing <em>movement of hope.</em></h2><p class="lede">{e(O['origin'])}</p></div>
-<div style="height:64mm" class="fill">{ph('story-01-women-seminar','Women at a Foundation empowerment seminar')}</div></div>
+<div style="height:64mm" class="fill">{ph('journey-covid-food-pack','A food pack of maize flour, rice, cooking oil, vegetables and fruit, as distributed to families during COVID-19')}</div></div>
 <div class="tl">{''.join(f'<div class="it {c(i)}"><div class="yr">{e(y)}</div><h3>{e(t)}</h3><p>{e(d)}</p></div>' for i,(y,t,d) in enumerate(C.JOURNEY))}</div>{foot(4,'Our journey')}</section>""")
 # 5 founder
 def bcard(p, col, w=26, hgt=32, fs=8):

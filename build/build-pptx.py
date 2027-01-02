@@ -95,7 +95,7 @@ text(s, 0.65, 6.24, 3.55, 0.34, [(f"www.{O['web']}", 12.5, WHITE, BF, True)], al
 text(s, 0.65, 6.85, 5.2, 0.3, [(f"NAIROBI, KENYA  \u00b7  FOUNDED 2021  \u00b7  REG. NO. {C.REG_NO}", 8.5, WHITE, BF, True)])
 notes(s, "Cistern of Hope Foundation is a community-led organisation in Nairobi, Kenya, working to eradicate poverty through dignity, empowerment and self-reliance.")
 # 2 message from the founder
-s = new(); photo(s, F["photo"], 0.6, 0.6, 3.5, 4.4, "leaders", (0.5, 0.15)); rect(s, 0.6, 5.0, 3.5, 0.06, GREEN)
+s = new(); photo(s, "justus-kubai-message", 0.6, 0.6, 3.5, 4.4, "leaders", (0.5, 0.1)); rect(s, 0.6, 5.0, 3.5, 0.06, GREEN)
 text(s, 0.6, 5.2, 3.5, 1.4, [("Justus Kubai", 17, INK, HF, True, False, 2), ("FOUNDER & EXECUTIVE DIRECTOR", 8.5, RED, BF, True, False, 2), (O["name"], 10, MUT)])
 kicker(s, 4.7, 0.55, "Message from the Founder"); title(s, 4.7, 0.9, 8, "A simple but powerful", "belief.", size=26)
 paras = [(C.FOUNDER_MESSAGE[0], 13, GREEN, HF, False, True, 6)] + [(t, 10.8, INK, BF, i == len(C.FOUNDER_MESSAGE) - 2, False, 5) for i, t in enumerate(C.FOUNDER_MESSAGE[1:])]
@@ -110,10 +110,10 @@ text(s, 0.6, 2.35, 6.2, 1.3, [(O["why"], 13.5, INK)])
 for i, (h, b) in enumerate([("VISION", O["vision"]), ("MISSION", O["mission"]), ("MOTTO", O["motto"])]):
     y = 3.75 + i * 1.03; rect(s, 0.6, y, 6.2, 0.92, WHITE, MSO_SHAPE.ROUNDED_RECTANGLE, LINE); rect(s, 0.6, y + 0.06, 0.07, 0.8, cy(i))
     text(s, 0.85, y + 0.12, 5.8, 0.8, [(h, 9, cy(i), BF, True, False, 1), (b, 12, INK, HF)])
-photo(s, "hero-about", 7.2, 0.55, 5.53, 6.2); footer(s, "Who we are")
+photo(s, "who-child-doorway", 7.2, 0.55, 5.53, 6.2); footer(s, "Who we are")
 # 3 journey
 s = new(); kicker(s, 0.6, 0.55, "Our journey"); title(s, 0.6, 0.9, 7.2, "From a local response to a growing", "movement of hope.")
-text(s, 0.6, 2.4, 7.0, 1.2, [(O["origin"], 12.5, INK)]); photo(s, "story-01-women-seminar", 8.2, 0.55, 4.53, 2.95)
+text(s, 0.6, 2.4, 7.0, 1.2, [(O["origin"], 12.5, INK)]); photo(s, "journey-covid-food-pack", 8.2, 0.55, 4.53, 2.95)
 seg = 12.13 / 5
 for i in range(5): rect(s, 0.6 + i * seg, 4.1, seg, 0.05, STRIPE[i])
 for i, (y, t, d) in enumerate(C.JOURNEY):

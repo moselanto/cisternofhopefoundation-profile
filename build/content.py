@@ -40,7 +40,7 @@ GLANCE = [
 
 JOURNEY = [
     ("2021", "A response in a crisis", "Founded in Uthiru, Nairobi, during the COVID-19 pandemic, providing food and essential supplies to families in need."),
-    ("2024", "An institutional foundation", "Constitution adopted on 21 June 2024. Supporters from Australia begin walking alongside the Foundation."),
+    ("2024", "An institutional foundation", "Constitution adopted on 21 June 2024."),
     ("2025", "Formally registered", "Registered under the Registrar of Societies in Kenya (Reg. No. SOCF-JRSWAJV)."),
     ("2026", "Programmes take root", "Three boys supported off the streets and back to school (June); 82 children at the Kabete \u201cN\u201d community programme (19 August); December outreach to widows and children living on the streets."),
     ("2026-2030", "A clear direction", "Our Strategic Framework 2026-2030 guides how we grow our programmes, systems and partnerships responsibly."),
@@ -125,7 +125,7 @@ IMPACT = [
     ("6", "vulnerable children supported with school fees"),
     ("6", "women supported to establish small businesses"),
     ("4", "young people supported to establish businesses"),
-    ("3", "widows supported with food donations every month"),
+    ("6", "widows supported with food donations every month"),
     ("82", "children at our 19 August 2026 community programme"),
     ("Quarterly", "youth counselling and mentorship forums"),
 ]
